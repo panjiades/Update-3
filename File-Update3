@@ -222,9 +222,26 @@ read -n 1 -s
 
 15)
 # [Menu: Install DeskCraft]
-# [Menu: Install DeskCraft]
-proot-distro login ubuntu --user user2 --shared-tmp -- bash -c 'cd && echo "Mengecek koneksi server DeckCraft..." && if wget --spider --quiet https://github.com/storytold/deckcraft/releases/download/v0.5.0/deckcraft-0.5.0-linux-aarch64.AppImage; then echo "Server aktif. Membersihkan file lama & memulai instalasi..."; rm -f deckcraft.AppImage && rm -rf deckcraft && wget -O deckcraft.AppImage https://github.com/storytold/deckcraft/releases/download/v0.5.0/deckcraft-0.5.0-linux-aarch64.AppImage && chmod +x deckcraft.AppImage && ./deckcraft.AppImage --appimage-extract && mv squashfs-root deckcraft && rm -f deckcraft.AppImage && printf "[Desktop Entry]\nType=Application\nName=DeckCraft\nPath=/home/user2/deckcraft\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=/home/user2/deckcraft/ai.storyteller.deckcraft.png\nTerminal=false\n" > /home/user2/Desktop/Deckcraft.desktop && chmod +x /home/user2/Desktop/Deckcraft.desktop; echo "Instal DeckCraft sukses!"; else echo "Gagal terhubung ke server DeckCraft atau koneksi internet bermasalah!"; fi'
+# [Menu: Install DeckCraft]
+proot-distro login ubuntu --user user2 --shared-tmp -- bash -c '
+URL="https://github.com/storytold/deckcraft/releases/download/v0.20.0-nightly.20261212.48910772078.1.g720c81d951b5/deckcraft-0.20.0-nightly.20261212.48910772078.1.g720c81d951b5-linux-aarch64.AppImage"
+cd && echo "Mengecek koneksi server DeckCraft..."
+if wget --spider --quiet "$URL"; then
+    echo "Server aktif. Membersihkan file lama & memulai instalasi..."
+    rm -f deckcraft.AppImage && rm -rf deckcraft squashfs-root
+    wget -O deckcraft.AppImage "$URL" && chmod +x deckcraft.AppImage
+    ./deckcraft.AppImage --appimage-extract && mv squashfs-root deckcraft && rm -f deckcraft.AppImage
+    ICON_PATH=$(find /home/user2/deckcraft -maxdepth 2 -name "*deckcraft*.png" | head -n 1)
+    [ -z "$ICON_PATH" ] && ICON_PATH="/home/user2/deckcraft/.DirIcon"
+    printf "[Desktop Entry]\nType=Application\nName=DeckCraft\nPath=/home/user2/deckcraft\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=%s\nTerminal=false\n" "$ICON_PATH" > /home/user2/Desktop/Deckcraft.desktop
+    chmod +x /home/user2/Desktop/Deckcraft.desktop
+    echo "Instal DeckCraft sukses!"
+else
+    echo "Gagal terhubung ke server DeckCraft atau koneksi internet bermasalah!"
+fi
+'
 read -n 1 -s
+
 
 ;;
 
