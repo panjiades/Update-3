@@ -230,7 +230,23 @@ read -n 1 -s
 
 16)
 # [Menu: Install Grid Craft]
-proot-distro login ubuntu --user user2 --shared-tmp -- bash -c 'cd && echo "Mengecek koneksi server GridCraft..." && if wget --spider --quiet https://github.com/storytold/gridcraft/releases/download/v0.5.0/gridcraft-0.5.0-linux-aarch64.AppImage; then echo "Server aktif. Membersihkan file lama & memulai instalasi..."; rm -f gridcraft.AppImage && rm -rf gridcraft && wget -O gridcraft.AppImage https://github.com/storytold/gridcraft/releases/download/v0.5.0/gridcraft-0.5.0-linux-aarch64.AppImage && chmod +x gridcraft.AppImage && ./gridcraft.AppImage --appimage-extract && mv squashfs-root gridcraft && rm -f gridcraft.AppImage && printf "[Desktop Entry]\nType=Application\nName=GridCraft\nPath=/home/user2/gridcraft\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=/home/user2/gridcraft/ai.storyteller.gridcraft.png\nTerminal=false\n" > /home/user2/Desktop/Gridcraft.desktop && chmod +x /home/user2/Desktop/Gridcraft.desktop; echo "Instal GridCraft sukses!"; else echo "Gagal terhubung ke server GridCraft atau koneksi internet bermasalah!"; fi'
+proot-distro login ubuntu --user user2 --shared-tmp -- bash -c '
+URL="https://github.com/storytold/gridcraft/releases/download/v0.20.0-nightly.20261214.49207040348.1.g4e8fe95d3d3b/gridcraft-0.20.0-nightly.20261214.49207040348.1.g4e8fe95d3d3b-linux-aarch64.AppImage"
+cd && echo "Mengecek koneksi server GridCraft..."
+if wget --spider --quiet "$URL"; then
+    echo "Server aktif. Membersihkan file lama & memulai instalasi..."
+    rm -f gridcraft.AppImage && rm -rf gridcraft squashfs-root
+    wget -O gridcraft.AppImage "$URL" && chmod +x gridcraft.AppImage
+    ./gridcraft.AppImage --appimage-extract && mv squashfs-root gridcraft && rm -f gridcraft.AppImage
+    ICON_PATH=$(find /home/user2/gridcraft -maxdepth 2 -name "*gridcraft*.png" | head -n 1)
+    [ -z "$ICON_PATH" ] && ICON_PATH="/home/user2/gridcraft/.DirIcon"
+    printf "[Desktop Entry]\nType=Application\nName=GridCraft\nPath=/home/user2/gridcraft\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=%s\nTerminal=false\n" "$ICON_PATH" > /home/user2/Desktop/Gridcraft.desktop
+    chmod +x /home/user2/Desktop/Gridcraft.desktop
+    echo "Instal GridCraft sukses!"
+else
+    echo "Gagal terhubung ke server GridCraft atau koneksi internet bermasalah!"
+fi
+'
 read -n 1 -s
 
 ;;
