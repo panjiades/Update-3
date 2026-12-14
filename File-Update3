@@ -198,8 +198,25 @@ read -n 1 -s
 
 14)
 # [Menu: Install Word Craft]
-proot-distro login ubuntu --user user2 --shared-tmp -- bash -c 'cd && echo "Mengecek koneksi server Wordcraft..." && if wget --spider --quiet https://github.com/storytold/wordcraft/releases/download/v0.5.0/wordcraft-0.5.0-linux-aarch64.AppImage; then echo "Server aktif. Membersihkan file lama & memulai instalasi..."; rm -f wordcraft.AppImage && rm -rf wordcraft && wget -O wordcraft.AppImage https://github.com/storytold/wordcraft/releases/download/v0.5.0/wordcraft-0.5.0-linux-aarch64.AppImage && chmod +x wordcraft.AppImage && ./wordcraft.AppImage --appimage-extract && mv squashfs-root wordcraft && rm -f wordcraft.AppImage && printf "[Desktop Entry]\nType=Application\nName=Wordcraft\nPath=/home/user2/wordcraft\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=/home/user2/wordcraft/ai.storyteller.wordcraft.png\nTerminal=false\n" > /home/user2/Desktop/Wordcraft.desktop && chmod +x /home/user2/Desktop/Wordcraft.desktop; echo "Instal Wordcraft sukses!"; else echo "Gagal terhubung ke server Wordcraft atau koneksi internet bermasalah!"; fi'
+proot-distro login ubuntu --user user2 --shared-tmp -- bash -c '
+URL="https://github.com/storytold/wordcraft/releases/download/v0.21.0-nightly.20261214.49233494091.1.gdf6492c19d0f/wordcraft-0.21.0-nightly.20261214.49233494091.1.gdf6492c19d0f-linux-aarch64.AppImage"
+cd && echo "Mengecek koneksi server Wordcraft..."
+if wget --spider --quiet "$URL"; then
+    echo "Server aktif. Membersihkan file lama & memulai instalasi..."
+    rm -f wordcraft.AppImage && rm -rf wordcraft squashfs-root
+    wget -O wordcraft.AppImage "$URL" && chmod +x wordcraft.AppImage
+    ./wordcraft.AppImage --appimage-extract && mv squashfs-root wordcraft && rm -f wordcraft.AppImage
+    ICON_PATH=$(find /home/user2/wordcraft -maxdepth 2 -name "*wordcraft*.png" | head -n 1)
+    [ -z "$ICON_PATH" ] && ICON_PATH="/home/user2/wordcraft/.DirIcon"
+    printf "[Desktop Entry]\nType=Application\nName=Wordcraft\nPath=/home/user2/wordcraft\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=%s\nTerminal=false\n" "$ICON_PATH" > /home/user2/Desktop/Wordcraft.desktop
+    chmod +x /home/user2/Desktop/Wordcraft.desktop
+    echo "Instal Wordcraft sukses!"
+else
+    echo "Gagal terhubung ke server Wordcraft atau koneksi internet bermasalah!"
+fi
+'
 read -n 1 -s
+
 
 ;;
 
