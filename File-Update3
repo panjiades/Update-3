@@ -30,51 +30,56 @@ OPTIONS=(
 "" ""
 "" "=====  BAGIAN INSTALL APP  ====="
 13 "Install ArtCraft Launcher"
-14 "Install WordCraft"
-15 "Install DeckCraft"
-16 "Install GridCraft"
-17 "Install Rstudio 4.3.3 2023 version"
-18 "Install Rstudio 4.3.3 2026 Version"
-19 "Install Zotero x Libre Office"
-20 "Install Sudo"
-21 "Instal Audacity"
-22 "Install GIMP & Inkscape ( Alternative photoshop & corel )"
-23 "Instal Libre / Editor PDF"
+14 "Install WordCraft v0.21 nightly"
+15 "Install WordCraft v0.21 (Stabil)"
+16 "Install DeckCraft v0.20 nightly"
+17 "Install DeckCraft v0.20 (Stabil)"
+18 "Install GridCraft v0.20 nightly"
+19 "Install GridCraft v0.20 (Stabil)"
+20 "Install PDFCraft v0.23 nightly"
+21 "Install PDFCraft v0.23 (Stabil)"
+22 "Install Rstudio 4.3.3 2023 version"
+23 "Install Rstudio 4.3.3 2026 Version"
+24 "Install Zotero x Libre Office"
+25 "Install Sudo"
+26 "Instal Audacity"
+27 "Install GIMP & Inkscape ( Alternative photoshop & corel )"
+28 "Instal Libre / Editor PDF"
 "" ""
 "" "=====  BAGIAN PERBESAR LAYAR  ====="
-24 "Cara Perbesar tampilan Linux"
+29 "Cara Perbesar tampilan Linux"
 "" ""
 "" "=====  BAGIAN TOUCHSCREEN  ====="
-25 "Mode touch scrool dan zoom dengan 1 jari"
-26 "Cara perbesar mouse atau pointer"
-27 "Setting touchpad tidak presisi naik atas kanan kiri"
-28 "Cara atur sensitivitas mouse external"
+30 "Mode touch scrool dan zoom dengan 1 jari"
+31 "Cara perbesar mouse atau pointer"
+32 "Setting touchpad tidak presisi naik atas kanan kiri"
+33 "Cara atur sensitivitas mouse external"
 "" ""
 "" "=====  BAGIAN PENGETIKAN WPS  ====="
-29 "Solusi Ketikan WPS berantakan saat pindah PC"
-30 "Cara tampilkan garis tepi Word WPS"
-31 "Cara save file WPS ke tablet"
-32 "Cara Buka Dokumen & Cara insert Gambar ke WPS"
-33 "Cara Auto Kapital saat mengetik di WPS"
-34 "Fix Keyboard tidak mau mengetik & Capital manual"
-35 "Jika Bagian bawah kanan WPS ketutup"
-36 "Cara ketik Font arab"
-37 "Cara install/tambah font"
-38 "Cara Export PDF di WPS"
+34 "Solusi Ketikan WPS berantakan saat pindah PC"
+35 "Cara tampilkan garis tepi Word WPS"
+36 "Cara save file WPS ke tablet"
+37 "Cara Buka Dokumen & Cara insert Gambar ke WPS"
+38 "Cara Auto Kapital saat mengetik di WPS"
+39 "Fix Keyboard tidak mau mengetik & Capital manual"
+40 "Jika Bagian bawah kanan WPS ketutup"
+41 "Cara ketik Font arab"
+42 "Cara install/tambah font"
+43 "Cara Export PDF di WPS"
 "" ""
 "" "=====  BAGIAN TOMBOL dan CLICK  ====="
-39 "Cara setting ke Double Click saat buka file"
-40 "Cara keyboard Melayang/Floating/Kecil"
-41 "Ubah fungsi Tombol volume & swipe keyboard"
+44 "Cara setting ke Double Click saat buka file"
+45 "Cara keyboard Melayang/Floating/Kecil"
+46 "Ubah fungsi Tombol volume & swipe keyboard"
 "" ""
 "" "=====  BAGIAN LAINYA  ====="
-42 "Aktivkan WebGL Firefox"
-43 "Cara otomatis firefox download file masuk internal"
-44 "Cara ganti walpaper"
-45 "Perbaiki jam linux"
-46 "Cara kembalikan Panel bawah yang hilang"
-47 "PhpMyAdmin No Privileges to Create Database"
-48 "Install XRDB Not Cenected"
+47 "Aktivkan WebGL Firefox"
+48 "Cara otomatis firefox download file masuk internal"
+49 "Cara ganti walpaper"
+50 "Perbaiki jam linux"
+51 "Cara kembalikan Panel bawah yang hilang"
+52 "PhpMyAdmin No Privileges to Create Database"
+53 "Install XRDB Not Cenected"
 "" ""
 )
 
@@ -205,7 +210,7 @@ read -n 1 -s
 ;;
 
 14)
-# [Menu: Install Word Craft]
+# [Menu: Install WordCraft v0.21 nightly]
 proot-distro login ubuntu --user user2 --shared-tmp -- bash -c '
 URL="https://github.com/storytold/wordcraft/releases/download/v0.21.0-nightly.20261214.49233494091.1.gdf6492c19d0f/wordcraft-0.21.0-nightly.20261214.49233494091.1.gdf6492c19d0f-linux-aarch64.AppImage"
 VERSION=$(echo "$URL" | sed -E "s|.*/download/([^/]+)/.*|\1|")
@@ -240,9 +245,44 @@ read -n 1 -s
 ;;
 
 15)
-# [Menu: Install DeckCraft]
+# [Menu: Install WordCraft v0.21 (Stabil)]
 proot-distro login ubuntu --user user2 --shared-tmp -- bash -c '
-URL="https://github.com/storytold/deckcraft/releases/download/v0.20.0-nightly.20261212.48910772078.1.g720c81d951b5/deckcraft-0.20.0-nightly.20261212.48910772078.1.g720c81d951b5-linux-aarch64.AppImage"
+URL="https://github.com/storytold/wordcraft/releases/download/v0.21.0/wordcraft-0.21.0-linux-aarch64.AppImage"
+VERSION=$(echo "$URL" | sed -E "s|.*/download/([^/]+)/.*|\1|")
+SHORT_VER=$(echo "$VERSION" | sed -E "s|^(v?[0-9]+\.[0-9]+\.[0-9]+).*|\1|")
+[ -z "$SHORT_VER" ] && SHORT_VER="$VERSION"
+DIR_NAME="wordcraft-${VERSION}"
+
+cd
+if [ -d "$DIR_NAME" ]; then
+    echo "Wordcraft versi ${VERSION} sudah terinstal di ~/${DIR_NAME}. Aksi dibatalkan!"
+    exit 0
+fi
+
+echo "Mengecek koneksi server Wordcraft (${VERSION})..."
+if wget --spider --quiet "$URL"; then
+    echo "Server aktif. Membersihkan file lama & memulai instalasi ke ~/${DIR_NAME}..."
+    rm -f wordcraft.AppImage && rm -rf wordcraft-* wordcraft squashfs-root
+    wget -O wordcraft.AppImage "$URL" && chmod +x wordcraft.AppImage
+    ./wordcraft.AppImage --appimage-extract && mv squashfs-root "$DIR_NAME" && rm -f wordcraft.AppImage
+    ICON_PATH=$(find "/home/user2/${DIR_NAME}" -maxdepth 2 -name "*wordcraft*.png" | head -n 1)
+    [ -z "$ICON_PATH" ] && ICON_PATH="/home/user2/${DIR_NAME}/.DirIcon"
+    printf "[Desktop Entry]\nType=Application\nName=WordCraft %s\nPath=/home/user2/%s\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=%s\nTerminal=false\n" "$SHORT_VER" "$DIR_NAME" "$ICON_PATH" > /home/user2/Desktop/Wordcraft.desktop
+    chmod +x /home/user2/Desktop/Wordcraft.desktop
+    echo "Instal Wordcraft (${VERSION}) sukses di /home/user2/${DIR_NAME}!"
+else
+    clear
+    printf "\033[1;31mGagal terhubung ke server Wordcraft atau koneksi internet bermasalah!\033[0m\n"
+    echo "Tekan tombol apa saja untuk kembali..."
+fi
+'
+read -n 1 -s
+;;
+
+16)
+# [Menu: Install DeckCraft v0.20 nightly]
+proot-distro login ubuntu --user user2 --shared-tmp -- bash -c '
+URL="https://github.com/storytold/deckcraft/releases/download/v0.20.0-nightly.20261216.49689137116.1.g9e31bf18f971/deckcraft-0.20.0-nightly.20261216.49689137116.1.g9e31bf18f971-linux-aarch64.AppImage"
 VERSION=$(echo "$URL" | sed -E "s|.*/download/([^/]+)/.*|\1|")
 SHORT_VER=$(echo "$VERSION" | sed -E "s|^(v?[0-9]+\.[0-9]+\.[0-9]+).*|\1|")
 [ -z "$SHORT_VER" ] && SHORT_VER="$VERSION"
@@ -274,10 +314,45 @@ fi
 read -n 1 -s
 ;;
 
-16)
-# [Menu: Install Grid Craft]
+17)
+# [Menu: Install DeckCraft v0.20 (Stabil)]
 proot-distro login ubuntu --user user2 --shared-tmp -- bash -c '
-URL="https://github.com/storytold/gridcraft/releases/download/v0.20.0-nightly.20261214.49207040348.1.g4e8fe95d3d3b/gridcraft-0.20.0-nightly.20261214.49207040348.1.g4e8fe95d3d3b-linux-aarch64.AppImage"
+URL="https://github.com/storytold/deckcraft/releases/download/v0.20.0/deckcraft-0.20.0-linux-aarch64.AppImage"
+VERSION=$(echo "$URL" | sed -E "s|.*/download/([^/]+)/.*|\1|")
+SHORT_VER=$(echo "$VERSION" | sed -E "s|^(v?[0-9]+\.[0-9]+\.[0-9]+).*|\1|")
+[ -z "$SHORT_VER" ] && SHORT_VER="$VERSION"
+DIR_NAME="deckcraft-${VERSION}"
+
+cd
+if [ -d "$DIR_NAME" ]; then
+    echo "DeckCraft versi ${VERSION} sudah terinstal di ~/${DIR_NAME}. Aksi dibatalkan!"
+    exit 0
+fi
+
+echo "Mengecek koneksi server DeckCraft (${VERSION})..."
+if wget --spider --quiet "$URL"; then
+    echo "Server aktif. Membersihkan file lama & memulai instalasi ke ~/${DIR_NAME}..."
+    rm -f deckcraft.AppImage && rm -rf deckcraft-* deckcraft squashfs-root
+    wget -O deckcraft.AppImage "$URL" && chmod +x deckcraft.AppImage
+    ./deckcraft.AppImage --appimage-extract && mv squashfs-root "$DIR_NAME" && rm -f deckcraft.AppImage
+    ICON_PATH=$(find "/home/user2/${DIR_NAME}" -maxdepth 2 -name "*deckcraft*.png" | head -n 1)
+    [ -z "$ICON_PATH" ] && ICON_PATH="/home/user2/${DIR_NAME}/.DirIcon"
+    printf "[Desktop Entry]\nType=Application\nName=DeckCraft %s\nPath=/home/user2/%s\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=%s\nTerminal=false\n" "$SHORT_VER" "$DIR_NAME" "$ICON_PATH" > /home/user2/Desktop/Deckcraft.desktop
+    chmod +x /home/user2/Desktop/Deckcraft.desktop
+    echo "Instal DeckCraft (${VERSION}) sukses di /home/user2/${DIR_NAME}!"
+else
+    clear
+    printf "\033[1;31mGagal terhubung ke server DeckCraft atau koneksi internet bermasalah!\033[0m\n"
+    echo "Tekan tombol apa saja untuk kembali..."
+fi
+'
+read -n 1 -s
+;;
+
+18)
+# [Menu: Install GridCraft v0.20 nightly]
+proot-distro login ubuntu --user user2 --shared-tmp -- bash -c '
+URL="https://github.com/storytold/gridcraft/releases/download/v0.20.0-nightly.20261216.49710771765.1.g9409474bd830/gridcraft-0.20.0-nightly.20261216.49710771765.1.g9409474bd830-linux-aarch64.AppImage"
 VERSION=$(echo "$URL" | sed -E "s|.*/download/([^/]+)/.*|\1|")
 SHORT_VER=$(echo "$VERSION" | sed -E "s|^(v?[0-9]+\.[0-9]+\.[0-9]+).*|\1|")
 [ -z "$SHORT_VER" ] && SHORT_VER="$VERSION"
@@ -309,7 +384,112 @@ fi
 read -n 1 -s
 ;;
 
-17)
+19)
+# [Menu: Install GridCraft v0.20 (Stabil)]
+proot-distro login ubuntu --user user2 --shared-tmp -- bash -c '
+URL="https://github.com/storytold/gridcraft/releases/download/v0.20.0/gridcraft-0.20.0-linux-aarch64.AppImage"
+VERSION=$(echo "$URL" | sed -E "s|.*/download/([^/]+)/.*|\1|")
+SHORT_VER=$(echo "$VERSION" | sed -E "s|^(v?[0-9]+\.[0-9]+\.[0-9]+).*|\1|")
+[ -z "$SHORT_VER" ] && SHORT_VER="$VERSION"
+DIR_NAME="gridcraft-${VERSION}"
+
+cd
+if [ -d "$DIR_NAME" ]; then
+    echo "GridCraft versi ${VERSION} sudah terinstal di ~/${DIR_NAME}. Aksi dibatalkan!"
+    exit 0
+fi
+
+echo "Mengecek koneksi server GridCraft (${VERSION})..."
+if wget --spider --quiet "$URL"; then
+    echo "Server aktif. Membersihkan file lama & memulai instalasi ke ~/${DIR_NAME}..."
+    rm -f gridcraft.AppImage && rm -rf gridcraft-* gridcraft squashfs-root
+    wget -O gridcraft.AppImage "$URL" && chmod +x gridcraft.AppImage
+    ./gridcraft.AppImage --appimage-extract && mv squashfs-root "$DIR_NAME" && rm -f gridcraft.AppImage
+    ICON_PATH=$(find "/home/user2/${DIR_NAME}" -maxdepth 2 -name "*gridcraft*.png" | head -n 1)
+    [ -z "$ICON_PATH" ] && ICON_PATH="/home/user2/${DIR_NAME}/.DirIcon"
+    printf "[Desktop Entry]\nType=Application\nName=GridCraft %s\nPath=/home/user2/%s\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=%s\nTerminal=false\n" "$SHORT_VER" "$DIR_NAME" "$ICON_PATH" > /home/user2/Desktop/Gridcraft.desktop
+    chmod +x /home/user2/Desktop/Gridcraft.desktop
+    echo "Instal GridCraft (${VERSION}) sukses di /home/user2/${DIR_NAME}!"
+else
+    clear
+    printf "\033[1;31mGagal terhubung ke server GridCraft atau koneksi internet bermasalah!\033[0m\n"
+    echo "Tekan tombol apa saja untuk kembali..."
+fi
+'
+read -n 1 -s
+;;
+
+20)
+# [Menu: Install PDFCraft v0.23 nightly]
+proot-distro login ubuntu --user user2 --shared-tmp -- bash -c '
+URL="https://github.com/storytold/pdfcraft/releases/download/v0.23.2-nightly.20261214.49241633321.1.gcf6d7a863c60/pdfcraft-0.23.2-nightly.20261214.49241633321.1.gcf6d7a863c60-linux-aarch64.AppImage"
+VERSION=$(echo "$URL" | sed -E "s|.*/download/([^/]+)/.*|\1|")
+SHORT_VER=$(echo "$VERSION" | sed -E "s|^(v?[0-9]+\.[0-9]+\.[0-9]+).*|\1|")
+[ -z "$SHORT_VER" ] && SHORT_VER="$VERSION"
+DIR_NAME="pdfcraft-${VERSION}"
+
+cd
+if [ -d "$DIR_NAME" ]; then
+    echo "PDFCraft versi ${VERSION} sudah terinstal di ~/${DIR_NAME}. Aksi dibatalkan!"
+    exit 0
+fi
+
+echo "Mengecek koneksi server PDFCraft (${VERSION})..."
+if wget --spider --quiet "$URL"; then
+    echo "Server aktif. Membersihkan file lama & memulai instalasi ke ~/${DIR_NAME}..."
+    rm -f pdfcraft.AppImage && rm -rf pdfcraft-* pdfcraft squashfs-root
+    wget -O pdfcraft.AppImage "$URL" && chmod +x pdfcraft.AppImage
+    ./pdfcraft.AppImage --appimage-extract && mv squashfs-root "$DIR_NAME" && rm -f pdfcraft.AppImage
+    ICON_PATH=$(find "/home/user2/${DIR_NAME}" -maxdepth 2 -name "*pdfcraft*.png" | head -n 1)
+    [ -z "$ICON_PATH" ] && ICON_PATH="/home/user2/${DIR_NAME}/.DirIcon"
+    printf "[Desktop Entry]\nType=Application\nName=PDFCraft %s\nPath=/home/user2/%s\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=%s\nTerminal=false\n" "$SHORT_VER" "$DIR_NAME" "$ICON_PATH" > /home/user2/Desktop/Pdfcraft.desktop
+    chmod +x /home/user2/Desktop/Pdfcraft.desktop
+    echo "Instal PDFCraft (${VERSION}) sukses di /home/user2/${DIR_NAME}!"
+else
+    clear
+    printf "\033[1;31mGagal terhubung ke server PDFCraft atau koneksi internet bermasalah!\033[0m\n"
+    echo "Tekan tombol apa saja untuk kembali..."
+fi
+'
+read -n 1 -s
+;;
+
+21)
+# [Menu: Install PDFCraft v0.23 (Stabil)]
+proot-distro login ubuntu --user user2 --shared-tmp -- bash -c '
+URL="https://github.com/storytold/pdfcraft/releases/download/v0.23.2/pdfcraft-0.23.2-linux-aarch64.AppImage"
+VERSION=$(echo "$URL" | sed -E "s|.*/download/([^/]+)/.*|\1|")
+SHORT_VER=$(echo "$VERSION" | sed -E "s|^(v?[0-9]+\.[0-9]+\.[0-9]+).*|\1|")
+[ -z "$SHORT_VER" ] && SHORT_VER="$VERSION"
+DIR_NAME="pdfcraft-${VERSION}"
+
+cd
+if [ -d "$DIR_NAME" ]; then
+    echo "PDFCraft versi ${VERSION} sudah terinstal di ~/${DIR_NAME}. Aksi dibatalkan!"
+    exit 0
+fi
+
+echo "Mengecek koneksi server PDFCraft (${VERSION})..."
+if wget --spider --quiet "$URL"; then
+    echo "Server aktif. Membersihkan file lama & memulai instalasi ke ~/${DIR_NAME}..."
+    rm -f pdfcraft.AppImage && rm -rf pdfcraft-* pdfcraft squashfs-root
+    wget -O pdfcraft.AppImage "$URL" && chmod +x pdfcraft.AppImage
+    ./pdfcraft.AppImage --appimage-extract && mv squashfs-root "$DIR_NAME" && rm -f pdfcraft.AppImage
+    ICON_PATH=$(find "/home/user2/${DIR_NAME}" -maxdepth 2 -name "*pdfcraft*.png" | head -n 1)
+    [ -z "$ICON_PATH" ] && ICON_PATH="/home/user2/${DIR_NAME}/.DirIcon"
+    printf "[Desktop Entry]\nType=Application\nName=PDFCraft %s\nPath=/home/user2/%s\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=%s\nTerminal=false\n" "$SHORT_VER" "$DIR_NAME" "$ICON_PATH" > /home/user2/Desktop/Pdfcraft.desktop
+    chmod +x /home/user2/Desktop/Pdfcraft.desktop
+    echo "Instal PDFCraft (${VERSION}) sukses di /home/user2/${DIR_NAME}!"
+else
+    clear
+    printf "\033[1;31mGagal terhubung ke server PDFCraft atau koneksi internet bermasalah!\033[0m\n"
+    echo "Tekan tombol apa saja untuk kembali..."
+fi
+'
+read -n 1 -s
+;;
+
+22)
 # [Menu: Install Rstudio versi 4.3.3 2023 version]
 echo "Mengecek koneksi server RStudio 2023..."
 if wget --spider --quiet https://dl.dailies.rstudio.com/electron/jammy/arm64/rstudio-2023.03.0-548-arm64.deb; then
@@ -329,7 +509,7 @@ fi
 read -n 1 -s
 ;;
 
-18)
+23)
 # [Menu: Install Rstudio 4.3.3 2026 Version]
 echo "Mengecek koneksi server RStudio 2026..."
 if wget --spider --quiet https://dl.dailies.rstudio.com/electron/jammy/arm64/rstudio-2026.11.0-daily-40-arm64-debian.tar.gz; then
@@ -349,152 +529,152 @@ fi
 read -n 1 -s
 ;;
 
-19)
+24)
 # [Menu: Install Zotero x Libre Office]
 wget -O - https://raw.githubusercontent.com/panjiades/Zotero/refs/heads/main/install | bash
 ;;
 
-20)
+25)
 # [Menu: Install Sudo]
 wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/Sudo | bash
 ;;
 
-21)
+26)
 # [Menu: Instal Audacity]
 wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/Audacity2 | bash
 ;;
 
-22)
+27)
 # [Menu: Install GIMP & Inkscape ( Alternative photoshop & corel )]
 wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/Gimpscape2 | bash
 ;;
 
-23)
+28)
 # [Menu: Instal Libre / Editor PDF]
 wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/Libre2 | bash
 ;;
 
-24)
+29)
 # [Menu: Cara Perbesar tampilan Linux]
 am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/01/cara-memperbesar-tampilan-jika-terlalu.html
 ;;
 
-25)
+30)
 # [Menu: Mode touch scrool dan zoom dengan 1 jari]
 am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/02/mengubah-metode-scrool.html?m=1
 ;;
 
-26)
+31)
 # [Menu: Cara perbesar mouse atau pointer]
 am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/11/cara-perbesar-cursor.html?m=1
 ;;
 
-27)
+32)
 # [Menu: Setting touchpad tidak presisi naik atas kanan kiri]
 am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2024/11/mengatasi-touchpad-keyboard-tidak.html
 ;;
 
-28)
+33)
 # [Menu: Cara atur sensitivitas mouse external]
 am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2024/11/setting-touchpadmouse-terlalu-pelan.html
 ;;
 
-29)
+34)
 # [Menu: Solusi Ketikan WPS berantakan saat pindah PC]
 am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/11/agar-dokumen-dari-wps-ke-microsoft-word.html?m=1
 ;;
 
-30)
+35)
 # [Menu: Cara tampilkan garis tepi Word WPS]
 am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/07/cara-aktivkan-garis-terpi-margin-di-wps.html?m=1
 ;;
 
-31)
+36)
 # [Menu: Cara save file WPS ke tablet]
 am start -a android.intent.action.VIEW -d https://vt.tiktok.com/ZSMnPbdsk/
 ;;
 
-32)
+37)
 # [Menu: Cara Buka Dokumen & Cara insert Gambar ke WPS]
 am start -a android.intent.action.VIEW -d https://vt.tiktok.com/ZSMn5TrCQ/
 ;;
 
-33)
+38)
 # [Menu: Cara Auto Kapital saat mengetik di WPS]
 am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/04/automatic-uppercase-awal-paragraf_30.html?m=1
 ;;
 
-34)
+39)
 # [Menu: Fix Keyboard tidak mau mengetik & Capital manual]
 am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2024/11/cara-mengatasi-keyboard-hapus.html?m=1
 ;;
 
-35)
+40)
 # [Menu: Jika Bagian bawah kanan WPS ketutup]
 am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/07/mengatasi-bar-bawah-wps-ketutup.html?m=1
 ;;
 
-36)
+41)
 # [Menu: Cara ketik Font arab]
 am start -a android.intent.action.VIEW -d https://vt.tiktok.com/ZSfK9ksxM/
 ;;
 
-37)
+42)
 # [Menu: Cara install/tambah font]
 am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/05/cara-download-font.html?m=1
 ;;
 
-38)
+43)
 # [Menu: Cara Export PDF di WPS]
 am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/05/cara-export-pdf-di-wps.html?m=1
 ;;
 
-39)
+44)
 # [Menu: Cara setting ke Double Click saat buka file]
 am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2024/11/mengubah-single-click-menjadi-double.html
 ;;
 
-40)
+45)
 # [Menu: Cara keyboard Melayang/Floating/Kecil]
 am start -a android.intent.action.VIEW -d https://youtube.com/shorts/ytnSd2uiRiM?si=Q-ZJIN8poz6lOesM
 ;;
 
-41)
+46)
 # [Menu: Ubah fungsi Tombol volume & swipe keyboard]
 am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/05/ubah-tombol-volume-keyboard-swipe.html?m=1
 ;;
 
-42)
+47)
 # [Menu: Aktivkan WebGL Firefox]
 am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/08/install-webgl.html
 ;;
 
-43)
+48)
 # [Menu: Cara otomatis firefox download file masuk internal]
 am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/08/cara-downloadan-firefox-otomatis-masuk.html?m=1
 ;;
 
-44)
+49)
 # [Menu: Cara ganti walpaper]
 am start -a android.intent.action.VIEW -d https://www.youtube.com/watch?v=V6UmleoH-rU
 ;;
 
-45)
+50)
 # [Menu: Perbaiki jam linux]
 wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/Waktu2 | bash
 ;;
 
-46)
+51)
 # [Menu: Cara kembalikan Panel bawah yang hilang]
 wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/BackupPanel | bash
 ;;
 
-47)
+52)
 # [Menu: PhpMyAdmin No Privileges to Create Database]
 am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/05/solusi-no-privilege-to-create-database.html?m=1
 ;;
 
-48)
+53)
 # [Menu: Install XRDB Not Cenected]
 wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/Xrdb | bash
 ;;
@@ -503,15 +683,15 @@ wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/X
 # CADANGAN: Pilihan di bawah ini ada di case lama namun belum dipasang di OPTIONS
 # ==============================================================================
 
-49)
+54)
 wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateFixWAweb2 | bash
 ;;
 
-50)
+55)
 wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateWPS365-2 | bash
 ;;
 
-51)
+56)
 file="/data/data/com.termux/files/usr/var/lib/proot-distro/installed-rootfs/ubuntu/etc/chromium.d/README"
 if [ -f "$file" ]; then
   wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/DarkChrome1 | bash
@@ -522,15 +702,15 @@ else
 fi
 ;;
 
-52)
+57)
 wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateCode2 | bash
 ;;
 
-53)
+58)
 wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/Notify2 | bash
 ;;
 
-54)
+59)
 wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/PintasanWA | bash
 am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/06/sukses-memasang-pintasan-folder-whatsapp.html?m=1
 ;;
