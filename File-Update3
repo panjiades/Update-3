@@ -180,6 +180,7 @@ wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/p
 # [Menu: Install ArtCraft Launcher]
 URL="https://github.com/storytold/craft-launcher/releases/download/v0.3.2/artcraft-launcher-0.3.2-linux-aarch64.deb"
 VERSION=$(echo "$URL" | sed -E "s|.*/download/v?([^/]+)/.*|\1|")
+SHORT_VER="v${VERSION}"
 
 proot-distro login ubuntu --user user2 --shared-tmp -- bash -c "
 INSTALLED_VER=\$(dpkg-query -W -f='\${Version}' artcraft-launcher 2>/dev/null)
@@ -191,7 +192,7 @@ fi
 echo \"Mengecek koneksi server ArtCraft Launcher (${VERSION})...\"
 if wget --spider --quiet \"${URL}\"; then
     echo \"Server aktif. Memulai instalasi...\"
-    cd && rm -f artcraft-launcher.deb && sudo apt update && wget -O artcraft-launcher.deb \"${URL}\" && sudo dpkg -i artcraft-launcher.deb ; sudo apt-get install -f -y && rm -f artcraft-launcher.deb && printf \"[Desktop Entry]\nType=Application\nName=ArtCraft Desktop\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl artcraft-launcher --no-sandbox\nIcon=artcraft-launcher\nTerminal=false\n\" > /home/user2/Desktop/ArtCraft.desktop && chmod +x /home/user2/Desktop/ArtCraft.desktop
+    cd && rm -f artcraft-launcher.deb && sudo apt update && wget -O artcraft-launcher.deb \"${URL}\" && sudo dpkg -i artcraft-launcher.deb ; sudo apt-get install -f -y && rm -f artcraft-launcher.deb && printf \"[Desktop Entry]\nType=Application\nName=ArtCraft Desktop ${SHORT_VER}\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl artcraft-launcher --no-sandbox\nIcon=artcraft-launcher\nTerminal=false\n\" > /home/user2/Desktop/ArtCraft.desktop && chmod +x /home/user2/Desktop/ArtCraft.desktop
     clear
     echo \"Instal ArtCraft Launcher (${VERSION}) sukses! Silahkan tekan tombol apa saja untuk kembali...\"
 else
@@ -208,6 +209,8 @@ read -n 1 -s
 proot-distro login ubuntu --user user2 --shared-tmp -- bash -c '
 URL="https://github.com/storytold/wordcraft/releases/download/v0.21.0-nightly.20261214.49233494091.1.gdf6492c19d0f/wordcraft-0.21.0-nightly.20261214.49233494091.1.gdf6492c19d0f-linux-aarch64.AppImage"
 VERSION=$(echo "$URL" | sed -E "s|.*/download/([^/]+)/.*|\1|")
+SHORT_VER=$(echo "$VERSION" | sed -E "s|^(v?[0-9]+\.[0-9]+\.[0-9]+).*|\1|")
+[ -z "$SHORT_VER" ] && SHORT_VER="$VERSION"
 DIR_NAME="wordcraft-${VERSION}"
 
 cd
@@ -224,7 +227,7 @@ if wget --spider --quiet "$URL"; then
     ./wordcraft.AppImage --appimage-extract && mv squashfs-root "$DIR_NAME" && rm -f wordcraft.AppImage
     ICON_PATH=$(find "/home/user2/${DIR_NAME}" -maxdepth 2 -name "*wordcraft*.png" | head -n 1)
     [ -z "$ICON_PATH" ] && ICON_PATH="/home/user2/${DIR_NAME}/.DirIcon"
-    printf "[Desktop Entry]\nType=Application\nName=Wordcraft\nPath=/home/user2/%s\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=%s\nTerminal=false\n" "$DIR_NAME" "$ICON_PATH" > /home/user2/Desktop/Wordcraft.desktop
+    printf "[Desktop Entry]\nType=Application\nName=WordCraft %s\nPath=/home/user2/%s\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=%s\nTerminal=false\n" "$SHORT_VER" "$DIR_NAME" "$ICON_PATH" > /home/user2/Desktop/Wordcraft.desktop
     chmod +x /home/user2/Desktop/Wordcraft.desktop
     echo "Instal Wordcraft (${VERSION}) sukses di /home/user2/${DIR_NAME}!"
 else
@@ -241,6 +244,8 @@ read -n 1 -s
 proot-distro login ubuntu --user user2 --shared-tmp -- bash -c '
 URL="https://github.com/storytold/deckcraft/releases/download/v0.20.0-nightly.20261212.48910772078.1.g720c81d951b5/deckcraft-0.20.0-nightly.20261212.48910772078.1.g720c81d951b5-linux-aarch64.AppImage"
 VERSION=$(echo "$URL" | sed -E "s|.*/download/([^/]+)/.*|\1|")
+SHORT_VER=$(echo "$VERSION" | sed -E "s|^(v?[0-9]+\.[0-9]+\.[0-9]+).*|\1|")
+[ -z "$SHORT_VER" ] && SHORT_VER="$VERSION"
 DIR_NAME="deckcraft-${VERSION}"
 
 cd
@@ -257,7 +262,7 @@ if wget --spider --quiet "$URL"; then
     ./deckcraft.AppImage --appimage-extract && mv squashfs-root "$DIR_NAME" && rm -f deckcraft.AppImage
     ICON_PATH=$(find "/home/user2/${DIR_NAME}" -maxdepth 2 -name "*deckcraft*.png" | head -n 1)
     [ -z "$ICON_PATH" ] && ICON_PATH="/home/user2/${DIR_NAME}/.DirIcon"
-    printf "[Desktop Entry]\nType=Application\nName=DeckCraft\nPath=/home/user2/%s\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=%s\nTerminal=false\n" "$DIR_NAME" "$ICON_PATH" > /home/user2/Desktop/Deckcraft.desktop
+    printf "[Desktop Entry]\nType=Application\nName=DeckCraft %s\nPath=/home/user2/%s\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=%s\nTerminal=false\n" "$SHORT_VER" "$DIR_NAME" "$ICON_PATH" > /home/user2/Desktop/Deckcraft.desktop
     chmod +x /home/user2/Desktop/Deckcraft.desktop
     echo "Instal DeckCraft (${VERSION}) sukses di /home/user2/${DIR_NAME}!"
 else
@@ -274,6 +279,8 @@ read -n 1 -s
 proot-distro login ubuntu --user user2 --shared-tmp -- bash -c '
 URL="https://github.com/storytold/gridcraft/releases/download/v0.20.0-nightly.20261214.49207040348.1.g4e8fe95d3d3b/gridcraft-0.20.0-nightly.20261214.49207040348.1.g4e8fe95d3d3b-linux-aarch64.AppImage"
 VERSION=$(echo "$URL" | sed -E "s|.*/download/([^/]+)/.*|\1|")
+SHORT_VER=$(echo "$VERSION" | sed -E "s|^(v?[0-9]+\.[0-9]+\.[0-9]+).*|\1|")
+[ -z "$SHORT_VER" ] && SHORT_VER="$VERSION"
 DIR_NAME="gridcraft-${VERSION}"
 
 cd
@@ -290,7 +297,7 @@ if wget --spider --quiet "$URL"; then
     ./gridcraft.AppImage --appimage-extract && mv squashfs-root "$DIR_NAME" && rm -f gridcraft.AppImage
     ICON_PATH=$(find "/home/user2/${DIR_NAME}" -maxdepth 2 -name "*gridcraft*.png" | head -n 1)
     [ -z "$ICON_PATH" ] && ICON_PATH="/home/user2/${DIR_NAME}/.DirIcon"
-    printf "[Desktop Entry]\nType=Application\nName=GridCraft\nPath=/home/user2/%s\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=%s\nTerminal=false\n" "$DIR_NAME" "$ICON_PATH" > /home/user2/Desktop/Gridcraft.desktop
+    printf "[Desktop Entry]\nType=Application\nName=GridCraft %s\nPath=/home/user2/%s\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=%s\nTerminal=false\n" "$SHORT_VER" "$DIR_NAME" "$ICON_PATH" > /home/user2/Desktop/Gridcraft.desktop
     chmod +x /home/user2/Desktop/Gridcraft.desktop
     echo "Instal GridCraft (${VERSION}) sukses di /home/user2/${DIR_NAME}!"
 else
@@ -459,7 +466,7 @@ am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/
 
 42)
 # [Menu: Aktivkan WebGL Firefox]
-am start -a android.intent.action.VIEW -d wps-pclevel.blogspot.com/2025/08/install-webgl.html
+am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/08/install-webgl.html
 ;;
 
 43)
