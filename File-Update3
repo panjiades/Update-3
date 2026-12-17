@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # INI MENU PILIHAN
 HEIGHT=40
@@ -13,11 +13,11 @@ Scrool ke bawah memakai tanda panah."
 OPTIONS=(
 1 "Tiktok Creator"
 2 "Install Custom (Premium)"
-‎  ""
-‎  "=====  BAGIAN INSTALL ULANG CEPAT  ====="
+"" ""
+"" "=====  BAGIAN INSTALL ULANG CEPAT  ====="
 3 "Install ulang Linux"
-‎  ""
-‎  "=====  BAGIAN UPDATE  ====="
+"" ""
+"" "=====  BAGIAN UPDATE  ====="
 4 "Update Firefox"
 5 "Install/Update Brave Browser"
 6 "Install/Update Google Chrome"
@@ -27,8 +27,8 @@ OPTIONS=(
 10 "Update Blender"
 11 "Update Audacity"
 12 "Update Audio"
-‎  ""
-‎  "=====  BAGIAN INSTALL APP  ====="
+"" ""
+"" "=====  BAGIAN INSTALL APP  ====="
 13 "Install ArtCraft Launcher"
 14 "Install WordCraft v0.21 nightly"
 15 "Install WordCraft v0.21 (Stabil)"
@@ -45,17 +45,17 @@ OPTIONS=(
 26 "Instal Audacity"
 27 "Install GIMP & Inkscape ( Alternative photoshop & corel )"
 28 "Instal Libre / Editor PDF"
-‎  ""
-‎  "=====  BAGIAN PERBESAR LAYAR  ====="
+"" ""
+"" "=====  BAGIAN PERBESAR LAYAR  ====="
 29 "Cara Perbesar tampilan Linux"
-‎  ""
-‎  "=====  BAGIAN TOUCHSCREEN  ====="
+"" ""
+"" "=====  BAGIAN TOUCHSCREEN  ====="
 30 "Mode touch scrool dan zoom dengan 1 jari"
 31 "Cara perbesar mouse atau pointer"
 32 "Setting touchpad tidak presisi naik atas kanan kiri"
 33 "Cara atur sensitivitas mouse external"
-‎  ""
-‎  "=====  BAGIAN PENGETIKAN WPS  ====="
+"" ""
+"" "=====  BAGIAN PENGETIKAN WPS  ====="
 34 "Solusi Ketikan WPS berantakan saat pindah PC"
 35 "Cara tampilkan garis tepi Word WPS"
 36 "Cara save file WPS ke tablet"
@@ -66,13 +66,13 @@ OPTIONS=(
 41 "Cara ketik Font arab"
 42 "Cara install/tambah font"
 43 "Cara Export PDF di WPS"
-‎  ""
-‎  "=====  BAGIAN TOMBOL dan CLICK  ====="
+"" ""
+"" "=====  BAGIAN TOMBOL dan CLICK  ====="
 44 "Cara setting ke Double Click saat buka file"
 45 "Cara keyboard Melayang/Floating/Kecil"
 46 "Ubah fungsi Tombol volume & swipe keyboard"
-‎  ""
-‎  "=====  BAGIAN LAINYA  ====="
+"" ""
+"" "=====  BAGIAN LAINYA  ====="
 47 "Aktivkan WebGL Firefox"
 48 "Cara otomatis firefox download file masuk internal"
 49 "Cara ganti walpaper"
@@ -80,7 +80,6 @@ OPTIONS=(
 51 "Cara kembalikan Panel bawah yang hilang"
 52 "PhpMyAdmin No Privileges to Create Database"
 53 "Install XRDB Not Cenected"
-‎  ""
 )
 
 CHOICE=$(dialog --clear \
@@ -92,10 +91,10 @@ CHOICE=$(dialog --clear \
                 2>&1 >/dev/tty)
 
 clear
-case $CHOICE in
+case "$CHOICE" in
 
-‎ )
-exit
+"")
+exit 0
 ;;
 
 1)
@@ -105,7 +104,7 @@ am start -a android.intent.action.VIEW -d https://tiktok.com/@rekberinnet
 
 2)
 # [Menu: Install Custom (Premium)]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateCustom | bash
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateCustom | tr -d '\r' | bash
 ;;
 
 3)
@@ -118,68 +117,67 @@ pkill -9 -f virgl_test_server_android 2>/dev/null
 pkill -9 -f pulseaudio 2>/dev/null
 
 # 3. Hapus sisa file socket agar bersih saat startup berikutnya
-rm -f $PREFIX/tmp/pulse-socket
+rm -f "$PREFIX/tmp/pulse-socket"
 pkill -f com.termux.x11
 proot-distro remove ubuntu
-mkdir -pv storage/shared/Linux\ Download\ Files
-mkdir -pv storage/shared/WPS\ Backup
+mkdir -pv "$HOME/storage/shared/Linux Download Files"
+mkdir -pv "$HOME/storage/shared/WPS Backup"
 mkdir -pv /data/data/com.termux/files/usr/var/lib/proot-distro/installed-rootfs
 chmod 777 -R /data/data/com.termux/files/usr/var/lib/proot-distro/installed-rootfs
-cd storage/shared/download
+cd "$HOME/storage/shared/download" || exit 1
 ls
-cp files.tar  /data/data/com.termux
-cd /data/data/com.termux
+cp files.tar /data/data/com.termux
+cd /data/data/com.termux || exit 1
 tar xvf files.tar
 rm files.tar
 echo "Sukses"
 cd
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/main/Sudo | bash; read -n 1 -s; pkill -9 com.termux
-
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/main/Sudo | tr -d '\r' | bash; read -n 1 -s; pkill -9 com.termux
 ;;
 
 4)
 # [Menu: Update Firefox]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateFirefox2 | bash
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateFirefox2 | tr -d '\r' | bash
 ;;
 
 5)
 # [Menu: Update Brave Browser]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateBrave2 | bash
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateBrave2 | tr -d '\r' | bash
 ;;
 
 6)
 # [Menu: Update Chromium v140]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateChromium2 | bash
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateChromium2 | tr -d '\r' | bash
 ;;
 
 7)
 # [Menu: Update Termux]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateTermux | bash
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateTermux | tr -d '\r' | bash
 ;;
 
 8)
 # [Menu: Update Gimp]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateGimp2 | bash
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateGimp2 | tr -d '\r' | bash
 ;;
 
 9)
 # [Menu: Update Inkscape]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateInkscape2 | bash
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateInkscape2 | tr -d '\r' | bash
 ;;
 
 10)
 # [Menu: Update Blender]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateBlender2 | bash
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateBlender2 | tr -d '\r' | bash
 ;;
 
 11)
 # [Menu: Update Audacity]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateAudacity2 | bash
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateAudacity2 | tr -d '\r' | bash
 ;;
 
 12)
 # [Menu: Update Audio]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/pulseaudio | bash
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/pulseaudio | tr -d '\r' | bash
 ;;
 
 13)
@@ -532,27 +530,27 @@ read -n 1 -s
 
 24)
 # [Menu: Install Zotero x Libre Office]
-wget -O - https://raw.githubusercontent.com/panjiades/Zotero/refs/heads/main/install | bash
+wget -O - https://raw.githubusercontent.com/panjiades/Zotero/refs/heads/main/install | tr -d '\r' | bash
 ;;
 
 25)
 # [Menu: Install Sudo]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/Sudo | bash
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/Sudo | tr -d '\r' | bash
 ;;
 
 26)
 # [Menu: Instal Audacity]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/Audacity2 | bash
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/Audacity2 | tr -d '\r' | bash
 ;;
 
 27)
 # [Menu: Install GIMP & Inkscape ( Alternative photoshop & corel )]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/Gimpscape2 | bash
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/Gimpscape2 | tr -d '\r' | bash
 ;;
 
 28)
 # [Menu: Instal Libre / Editor PDF]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/Libre2 | bash
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/Libre2 | tr -d '\r' | bash
 ;;
 
 29)
@@ -647,7 +645,7 @@ am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/
 
 47)
 # [Menu: Aktivkan WebGL Firefox]
-am start -a android.intent.action.VIEW -d wps-pclevel.blogspot.com/2025/08/install-webgl.html
+am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/08/install-webgl.html
 ;;
 
 48)
@@ -662,12 +660,12 @@ am start -a android.intent.action.VIEW -d https://www.youtube.com/watch?v=V6Umle
 
 50)
 # [Menu: Perbaiki jam linux]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/Waktu2 | bash
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/Waktu2 | tr -d '\r' | bash
 ;;
 
 51)
 # [Menu: Cara kembalikan Panel bawah yang hilang]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/BackupPanel | bash
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/BackupPanel | tr -d '\r' | bash
 ;;
 
 52)
@@ -677,7 +675,7 @@ am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/
 
 53)
 # [Menu: Install XRDB Not Cenected]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/Xrdb | bash
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/Xrdb | tr -d '\r' | bash
 ;;
 
 # ==============================================================================
@@ -685,35 +683,39 @@ wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/X
 # ==============================================================================
 
 54)
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateFixWAweb2 | bash
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateFixWAweb2 | tr -d '\r' | bash
 ;;
 
 55)
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateWPS365-2 | bash
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateWPS365-2 | tr -d '\r' | bash
 ;;
 
 56)
 file="/data/data/com.termux/files/usr/var/lib/proot-distro/installed-rootfs/ubuntu/etc/chromium.d/README"
 if [ -f "$file" ]; then
-  wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/DarkChrome1 | bash
+  wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/DarkChrome1 | tr -d '\r' | bash
 else
   echo " "
-  echo -e  "Gagal : Install Chromium dulu, atau order Paket 2 yang ada Chromiumnya"
+  echo -e "Gagal : Install Chromium dulu, atau order Paket 2 yang ada Chromiumnya"
   echo " "
 fi
 ;;
 
 57)
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateCode2 | bash
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateCode2 | tr -d '\r' | bash
 ;;
 
 58)
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/Notify2 | bash
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/Notify2 | tr -d '\r' | bash
 ;;
 
 59)
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/PintasanWA | bash
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/PintasanWA | tr -d '\r' | bash
 am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/06/sukses-memasang-pintasan-folder-whatsapp.html?m=1
+;;
+
+*)
+exit 0
 ;;
 
 esac
