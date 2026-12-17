@@ -179,20 +179,31 @@ wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/p
 
 13)
 # [Menu: Install ArtCraft Launcher]
-echo "Mengecek koneksi server ArtCraft Launcher..."
-if wget --spider --quiet https://github.com/storytold/craft-launcher/releases/download/v0.3.2/artcraft-launcher-0.3.2-linux-aarch64.deb; then
-    echo "Server aktif. Memulai instalasi..."
-    proot-distro login ubuntu --user user2 --shared-tmp -- bash -c 'cd && rm -f artcraft-launcher.deb && sudo apt update && wget -O artcraft-launcher.deb https://github.com/storytold/craft-launcher/releases/download/v0.3.2/artcraft-launcher-0.3.2-linux-aarch64.deb && sudo dpkg -i artcraft-launcher.deb ; sudo apt-get install -f -y && rm -f artcraft-launcher.deb && printf "[Desktop Entry]\nType=Application\nName=ArtCraft Desktop\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl artcraft-launcher --no-sandbox\nIcon=artcraft-launcher\nTerminal=false\n" > /home/user2/Desktop/ArtCraft.desktop && chmod +x /home/user2/Desktop/ArtCraft.desktop'
-    clear
-    echo "Instal ArtCraft Launcher sukses! Silahkan tekan tombol apa saja untuk kembali..."
-else
-    echo ""
-    echo "========================================================"
-    echo " GAGAL TERHUBUNG KE SERVER ARTCRAFT LAUNCHER!"
-    echo " Silahkan beritahu Admin melalui WhatsApp: 085865480245"
-    echo "========================================================"
-    echo "Tekan tombol apa saja untuk kembali ke menu..."
+URL="https://github.com/storytold/craft-launcher/releases/download/v0.3.2/artcraft-launcher-0.3.2-linux-aarch64.deb"
+VERSION=$(echo "$URL" | sed -E "s|.*/download/v?([^/]+)/.*|\1|")
+
+proot-distro login ubuntu --user user2 --shared-tmp -- bash -c "
+INSTALLED_VER=\$(dpkg-query -W -f='\${Version}' artcraft-launcher 2>/dev/null)
+if [ \"\$INSTALLED_VER\" = \"${VERSION}\" ]; then
+    echo \"ArtCraft Launcher versi ${VERSION} sudah terinstal. Aksi dibatalkan!\"
+    exit 0
 fi
+
+echo \"Mengecek koneksi server ArtCraft Launcher (${VERSION})...\"
+if wget --spider --quiet \"${URL}\"; then
+    echo \"Server aktif. Memulai instalasi...\"
+    cd && rm -f artcraft-launcher.deb && sudo apt update && wget -O artcraft-launcher.deb \"${URL}\" && sudo dpkg -i artcraft-launcher.deb ; sudo apt-get install -f -y && rm -f artcraft-launcher.deb && printf \"[Desktop Entry]\nType=Application\nName=ArtCraft Desktop\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl artcraft-launcher --no-sandbox\nIcon=artcraft-launcher\nTerminal=false\n\" > /home/user2/Desktop/ArtCraft.desktop && chmod +x /home/user2/Desktop/ArtCraft.desktop
+    clear
+    echo \"Instal ArtCraft Launcher (${VERSION}) sukses! Silahkan tekan tombol apa saja untuk kembali...\"
+else
+    echo \"\"
+    echo \"========================================================\"
+    echo \" GAGAL TERHUBUNG KE SERVER ARTCRAFT LAUNCHER!\"
+    echo \" Silahkan beritahu Admin melalui WhatsApp: 085865480245\"
+    echo \"========================================================\"
+    echo \"Tekan tombol apa saja untuk kembali ke menu...\"
+fi
+"
 read -n 1 -s
 ;;
 
@@ -200,72 +211,93 @@ read -n 1 -s
 # [Menu: Install Word Craft]
 proot-distro login ubuntu --user user2 --shared-tmp -- bash -c '
 URL="https://github.com/storytold/wordcraft/releases/download/v0.21.0-nightly.20261214.49233494091.1.gdf6492c19d0f/wordcraft-0.21.0-nightly.20261214.49233494091.1.gdf6492c19d0f-linux-aarch64.AppImage"
-cd && echo "Mengecek koneksi server Wordcraft..."
+VERSION=$(echo "$URL" | sed -E "s|.*/download/([^/]+)/.*|\1|")
+DIR_NAME="wordcraft-${VERSION}"
+
+cd
+if [ -d "$DIR_NAME" ]; then
+    echo "Wordcraft versi ${VERSION} sudah terinstal di ~/${DIR_NAME}. Aksi dibatalkan!"
+    exit 0
+fi
+
+echo "Mengecek koneksi server Wordcraft (${VERSION})..."
 if wget --spider --quiet "$URL"; then
-    echo "Server aktif. Membersihkan file lama & memulai instalasi..."
-    rm -f wordcraft.AppImage && rm -rf wordcraft squashfs-root
+    echo "Server aktif. Membersihkan file lama & memulai instalasi ke ~/${DIR_NAME}..."
+    rm -f wordcraft.AppImage && rm -rf wordcraft-* wordcraft squashfs-root
     wget -O wordcraft.AppImage "$URL" && chmod +x wordcraft.AppImage
-    ./wordcraft.AppImage --appimage-extract && mv squashfs-root wordcraft && rm -f wordcraft.AppImage
-    ICON_PATH=$(find /home/user2/wordcraft -maxdepth 2 -name "*wordcraft*.png" | head -n 1)
-    [ -z "$ICON_PATH" ] && ICON_PATH="/home/user2/wordcraft/.DirIcon"
-    printf "[Desktop Entry]\nType=Application\nName=Wordcraft\nPath=/home/user2/wordcraft\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=%s\nTerminal=false\n" "$ICON_PATH" > /home/user2/Desktop/Wordcraft.desktop
+    ./wordcraft.AppImage --appimage-extract && mv squashfs-root "$DIR_NAME" && rm -f wordcraft.AppImage
+    ICON_PATH=$(find "/home/user2/${DIR_NAME}" -maxdepth 2 -name "*wordcraft*.png" | head -n 1)
+    [ -z "$ICON_PATH" ] && ICON_PATH="/home/user2/${DIR_NAME}/.DirIcon"
+    printf "[Desktop Entry]\nType=Application\nName=Wordcraft\nPath=/home/user2/%s\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=%s\nTerminal=false\n" "$DIR_NAME" "$ICON_PATH" > /home/user2/Desktop/Wordcraft.desktop
     chmod +x /home/user2/Desktop/Wordcraft.desktop
-    echo "Instal Wordcraft sukses!"
+    echo "Instal Wordcraft (${VERSION}) sukses di /home/user2/${DIR_NAME}!"
 else
     echo "Gagal terhubung ke server Wordcraft atau koneksi internet bermasalah!"
 fi
 '
 read -n 1 -s
-
-
 ;;
 
 15)
-# [Menu: Install DeskCraft]
 # [Menu: Install DeckCraft]
 proot-distro login ubuntu --user user2 --shared-tmp -- bash -c '
 URL="https://github.com/storytold/deckcraft/releases/download/v0.20.0-nightly.20261212.48910772078.1.g720c81d951b5/deckcraft-0.20.0-nightly.20261212.48910772078.1.g720c81d951b5-linux-aarch64.AppImage"
-cd && echo "Mengecek koneksi server DeckCraft..."
+VERSION=$(echo "$URL" | sed -E "s|.*/download/([^/]+)/.*|\1|")
+DIR_NAME="deckcraft-${VERSION}"
+
+cd
+if [ -d "$DIR_NAME" ]; then
+    echo "DeckCraft versi ${VERSION} sudah terinstal di ~/${DIR_NAME}. Aksi dibatalkan!"
+    exit 0
+fi
+
+echo "Mengecek koneksi server DeckCraft (${VERSION})..."
 if wget --spider --quiet "$URL"; then
-    echo "Server aktif. Membersihkan file lama & memulai instalasi..."
-    rm -f deckcraft.AppImage && rm -rf deckcraft squashfs-root
+    echo "Server aktif. Membersihkan file lama & memulai instalasi ke ~/${DIR_NAME}..."
+    rm -f deckcraft.AppImage && rm -rf deckcraft-* deckcraft squashfs-root
     wget -O deckcraft.AppImage "$URL" && chmod +x deckcraft.AppImage
-    ./deckcraft.AppImage --appimage-extract && mv squashfs-root deckcraft && rm -f deckcraft.AppImage
-    ICON_PATH=$(find /home/user2/deckcraft -maxdepth 2 -name "*deckcraft*.png" | head -n 1)
-    [ -z "$ICON_PATH" ] && ICON_PATH="/home/user2/deckcraft/.DirIcon"
-    printf "[Desktop Entry]\nType=Application\nName=DeckCraft\nPath=/home/user2/deckcraft\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=%s\nTerminal=false\n" "$ICON_PATH" > /home/user2/Desktop/Deckcraft.desktop
+    ./deckcraft.AppImage --appimage-extract && mv squashfs-root "$DIR_NAME" && rm -f deckcraft.AppImage
+    ICON_PATH=$(find "/home/user2/${DIR_NAME}" -maxdepth 2 -name "*deckcraft*.png" | head -n 1)
+    [ -z "$ICON_PATH" ] && ICON_PATH="/home/user2/${DIR_NAME}/.DirIcon"
+    printf "[Desktop Entry]\nType=Application\nName=DeckCraft\nPath=/home/user2/%s\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=%s\nTerminal=false\n" "$DIR_NAME" "$ICON_PATH" > /home/user2/Desktop/Deckcraft.desktop
     chmod +x /home/user2/Desktop/Deckcraft.desktop
-    echo "Instal DeckCraft sukses!"
+    echo "Instal DeckCraft (${VERSION}) sukses di /home/user2/${DIR_NAME}!"
 else
     echo "Gagal terhubung ke server DeckCraft atau koneksi internet bermasalah!"
 fi
 '
 read -n 1 -s
-
-
 ;;
 
 16)
 # [Menu: Install Grid Craft]
 proot-distro login ubuntu --user user2 --shared-tmp -- bash -c '
 URL="https://github.com/storytold/gridcraft/releases/download/v0.20.0-nightly.20261214.49207040348.1.g4e8fe95d3d3b/gridcraft-0.20.0-nightly.20261214.49207040348.1.g4e8fe95d3d3b-linux-aarch64.AppImage"
-cd && echo "Mengecek koneksi server GridCraft..."
+VERSION=$(echo "$URL" | sed -E "s|.*/download/([^/]+)/.*|\1|")
+DIR_NAME="gridcraft-${VERSION}"
+
+cd
+if [ -d "$DIR_NAME" ]; then
+    echo "GridCraft versi ${VERSION} sudah terinstal di ~/${DIR_NAME}. Aksi dibatalkan!"
+    exit 0
+fi
+
+echo "Mengecek koneksi server GridCraft (${VERSION})..."
 if wget --spider --quiet "$URL"; then
-    echo "Server aktif. Membersihkan file lama & memulai instalasi..."
-    rm -f gridcraft.AppImage && rm -rf gridcraft squashfs-root
+    echo "Server aktif. Membersihkan file lama & memulai instalasi ke ~/${DIR_NAME}..."
+    rm -f gridcraft.AppImage && rm -rf gridcraft-* gridcraft squashfs-root
     wget -O gridcraft.AppImage "$URL" && chmod +x gridcraft.AppImage
-    ./gridcraft.AppImage --appimage-extract && mv squashfs-root gridcraft && rm -f gridcraft.AppImage
-    ICON_PATH=$(find /home/user2/gridcraft -maxdepth 2 -name "*gridcraft*.png" | head -n 1)
-    [ -z "$ICON_PATH" ] && ICON_PATH="/home/user2/gridcraft/.DirIcon"
-    printf "[Desktop Entry]\nType=Application\nName=GridCraft\nPath=/home/user2/gridcraft\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=%s\nTerminal=false\n" "$ICON_PATH" > /home/user2/Desktop/Gridcraft.desktop
+    ./gridcraft.AppImage --appimage-extract && mv squashfs-root "$DIR_NAME" && rm -f gridcraft.AppImage
+    ICON_PATH=$(find "/home/user2/${DIR_NAME}" -maxdepth 2 -name "*gridcraft*.png" | head -n 1)
+    [ -z "$ICON_PATH" ] && ICON_PATH="/home/user2/${DIR_NAME}/.DirIcon"
+    printf "[Desktop Entry]\nType=Application\nName=GridCraft\nPath=/home/user2/%s\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=%s\nTerminal=false\n" "$DIR_NAME" "$ICON_PATH" > /home/user2/Desktop/Gridcraft.desktop
     chmod +x /home/user2/Desktop/Gridcraft.desktop
-    echo "Instal GridCraft sukses!"
+    echo "Instal GridCraft (${VERSION}) sukses di /home/user2/${DIR_NAME}!"
 else
     echo "Gagal terhubung ke server GridCraft atau koneksi internet bermasalah!"
 fi
 '
 read -n 1 -s
-
 ;;
 
 17)
