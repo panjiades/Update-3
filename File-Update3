@@ -13,11 +13,11 @@ Scrool ke bawah memakai tanda panah."
 OPTIONS=(
 1 "Tiktok Creator"
 2 "Install Custom (Premium)"
-"" ""
-"" "=====  BAGIAN INSTALL ULANG CEPAT  ====="
+‎  ""
+‎  "=====  BAGIAN INSTALL ULANG CEPAT  ====="
 3 "Install ulang Linux"
-"" ""
-"" "=====  BAGIAN UPDATE  ====="
+‎  ""
+‎  "=====  BAGIAN UPDATE  ====="
 4 "Update Firefox"
 5 "Install/Update Brave Browser"
 6 "Install/Update Google Chrome"
@@ -27,11 +27,11 @@ OPTIONS=(
 10 "Update Blender"
 11 "Update Audacity"
 12 "Update Audio"
-"" ""
-"" "=====  BAGIAN INSTALL APP  ====="
+‎  ""
+‎  "=====  BAGIAN INSTALL APP  ====="
 13 "Install ArtCraft Launcher"
 14 "Install WordCraft"
-15 "Install DeckCraft"
+15 "Install DeskCraft"
 16 "Install GridCraft"
 17 "Install Rstudio 4.3.3 2023 version"
 18 "Install Rstudio 4.3.3 2026 Version"
@@ -40,17 +40,17 @@ OPTIONS=(
 21 "Instal Audacity"
 22 "Install GIMP & Inkscape ( Alternative photoshop & corel )"
 23 "Instal Libre / Editor PDF"
-"" ""
-"" "=====  BAGIAN PERBESAR LAYAR  ====="
+‎  ""
+‎  "=====  BAGIAN PERBESAR LAYAR  ====="
 24 "Cara Perbesar tampilan Linux"
-"" ""
-"" "=====  BAGIAN TOUCHSCREEN  ====="
+‎  ""
+‎  "=====  BAGIAN TOUCHSCREEN  ====="
 25 "Mode touch scrool dan zoom dengan 1 jari"
 26 "Cara perbesar mouse atau pointer"
 27 "Setting touchpad tidak presisi naik atas kanan kiri"
 28 "Cara atur sensitivitas mouse external"
-"" ""
-"" "=====  BAGIAN PENGETIKAN WPS  ====="
+‎  ""
+‎  "=====  BAGIAN PENGETIKAN WPS  ====="
 29 "Solusi Ketikan WPS berantakan saat pindah PC"
 30 "Cara tampilkan garis tepi Word WPS"
 31 "Cara save file WPS ke tablet"
@@ -61,13 +61,13 @@ OPTIONS=(
 36 "Cara ketik Font arab"
 37 "Cara install/tambah font"
 38 "Cara Export PDF di WPS"
-"" ""
-"" "=====  BAGIAN TOMBOL dan CLICK  ====="
+‎  ""
+‎  "=====  BAGIAN TOMBOL dan CLICK  ====="
 39 "Cara setting ke Double Click saat buka file"
 40 "Cara keyboard Melayang/Floating/Kecil"
 41 "Ubah fungsi Tombol volume & swipe keyboard"
-"" ""
-"" "=====  BAGIAN LAINYA  ====="
+‎  ""
+‎  "=====  BAGIAN LAINYA  ====="
 42 "Aktivkan WebGL Firefox"
 43 "Cara otomatis firefox download file masuk internal"
 44 "Cara ganti walpaper"
@@ -75,7 +75,7 @@ OPTIONS=(
 46 "Cara kembalikan Panel bawah yang hilang"
 47 "PhpMyAdmin No Privileges to Create Database"
 48 "Install XRDB Not Cenected"
-"" ""
+‎  ""
 )
 
 CHOICE=$(dialog --clear \
@@ -89,7 +89,7 @@ CHOICE=$(dialog --clear \
 clear
 case $CHOICE in
 
-"")
+‎ )
 exit
 ;;
 
@@ -129,6 +129,7 @@ rm files.tar
 echo "Sukses"
 cd
 wget -O - https://raw.githubusercontent.com/panjiades/Update-3/main/Sudo | bash; read -n 1 -s; pkill -9 com.termux
+
 ;;
 
 4)
@@ -178,31 +179,20 @@ wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/p
 
 13)
 # [Menu: Install ArtCraft Launcher]
-URL="https://github.com/storytold/craft-launcher/releases/download/v0.3.2/artcraft-launcher-0.3.2-linux-aarch64.deb"
-VERSION=$(echo "$URL" | sed -E "s|.*/download/v?([^/]+)/.*|\1|")
-
-proot-distro login ubuntu --user user2 --shared-tmp -- bash -c "
-INSTALLED_VER=\$(dpkg-query -W -f='\${Version}' artcraft-launcher 2>/dev/null)
-if [ \"\$INSTALLED_VER\" = \"${VERSION}\" ]; then
-    echo \"ArtCraft Launcher versi ${VERSION} sudah terinstal. Aksi dibatalkan!\"
-    exit 0
-fi
-
-echo \"Mengecek koneksi server ArtCraft Launcher (${VERSION})...\"
-if wget --spider --quiet \"${URL}\"; then
-    echo \"Server aktif. Memulai instalasi...\"
-    cd && rm -f artcraft-launcher.deb && sudo apt update && wget -O artcraft-launcher.deb \"${URL}\" && sudo dpkg -i artcraft-launcher.deb ; sudo apt-get install -f -y && rm -f artcraft-launcher.deb && printf \"[Desktop Entry]\nType=Application\nName=ArtCraft Desktop\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl artcraft-launcher --no-sandbox\nIcon=artcraft-launcher\nTerminal=false\n\" > /home/user2/Desktop/ArtCraft.desktop && chmod +x /home/user2/Desktop/ArtCraft.desktop
+echo "Mengecek koneksi server ArtCraft Launcher..."
+if wget --spider --quiet https://github.com/storytold/craft-launcher/releases/download/v0.3.2/artcraft-launcher-0.3.2-linux-aarch64.deb; then
+    echo "Server aktif. Memulai instalasi..."
+    proot-distro login ubuntu --user user2 --shared-tmp -- bash -c 'cd && rm -f artcraft-launcher.deb && sudo apt update && wget -O artcraft-launcher.deb https://github.com/storytold/craft-launcher/releases/download/v0.3.2/artcraft-launcher-0.3.2-linux-aarch64.deb && sudo dpkg -i artcraft-launcher.deb ; sudo apt-get install -f -y && rm -f artcraft-launcher.deb && printf "[Desktop Entry]\nType=Application\nName=ArtCraft Desktop\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl artcraft-launcher --no-sandbox\nIcon=artcraft-launcher\nTerminal=false\n" > /home/user2/Desktop/ArtCraft.desktop && chmod +x /home/user2/Desktop/ArtCraft.desktop'
     clear
-    echo \"Instal ArtCraft Launcher (${VERSION}) sukses! Silahkan tekan tombol apa saja untuk kembali...\"
+    echo "Instal ArtCraft Launcher sukses! Silahkan tekan tombol apa saja untuk kembali..."
 else
-    echo \"\"
-    echo \"========================================================\"
-    echo \" GAGAL TERHUBUNG KE SERVER ARTCRAFT LAUNCHER!\"
-    echo \" Silahkan beritahu Admin melalui WhatsApp: 085865480245\"
-    echo \"========================================================\"
-    echo \"Tekan tombol apa saja untuk kembali ke menu...\"
+    echo ""
+    echo "========================================================"
+    echo " GAGAL TERHUBUNG KE SERVER ARTCRAFT LAUNCHER!"
+    echo " Silahkan beritahu Admin melalui WhatsApp: 085865480245"
+    echo "========================================================"
+    echo "Tekan tombol apa saja untuk kembali ke menu..."
 fi
-"
 read -n 1 -s
 ;;
 
@@ -235,68 +225,56 @@ else
 fi
 '
 read -n 1 -s
+
+
 ;;
 
 15)
+# [Menu: Install DeskCraft]
 # [Menu: Install DeckCraft]
 proot-distro login ubuntu --user user2 --shared-tmp -- bash -c '
 URL="https://github.com/storytold/deckcraft/releases/download/v0.20.0-nightly.20261212.48910772078.1.g720c81d951b5/deckcraft-0.20.0-nightly.20261212.48910772078.1.g720c81d951b5-linux-aarch64.AppImage"
-VERSION=$(echo "$URL" | sed -E "s|.*/download/([^/]+)/.*|\1|")
-DIR_NAME="deckcraft-${VERSION}"
-
-cd
-if [ -d "$DIR_NAME" ]; then
-    echo "DeckCraft versi ${VERSION} sudah terinstal di ~/${DIR_NAME}. Aksi dibatalkan!"
-    exit 0
-fi
-
-echo "Mengecek koneksi server DeckCraft (${VERSION})..."
+cd && echo "Mengecek koneksi server DeckCraft..."
 if wget --spider --quiet "$URL"; then
-    echo "Server aktif. Membersihkan file lama & memulai instalasi ke ~/${DIR_NAME}..."
-    rm -f deckcraft.AppImage && rm -rf deckcraft-* deckcraft squashfs-root
+    echo "Server aktif. Membersihkan file lama & memulai instalasi..."
+    rm -f deckcraft.AppImage && rm -rf deckcraft squashfs-root
     wget -O deckcraft.AppImage "$URL" && chmod +x deckcraft.AppImage
-    ./deckcraft.AppImage --appimage-extract && mv squashfs-root "$DIR_NAME" && rm -f deckcraft.AppImage
-    ICON_PATH=$(find "/home/user2/${DIR_NAME}" -maxdepth 2 -name "*deckcraft*.png" | head -n 1)
-    [ -z "$ICON_PATH" ] && ICON_PATH="/home/user2/${DIR_NAME}/.DirIcon"
-    printf "[Desktop Entry]\nType=Application\nName=DeckCraft\nPath=/home/user2/%s\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=%s\nTerminal=false\n" "$DIR_NAME" "$ICON_PATH" > /home/user2/Desktop/Deckcraft.desktop
+    ./deckcraft.AppImage --appimage-extract && mv squashfs-root deckcraft && rm -f deckcraft.AppImage
+    ICON_PATH=$(find /home/user2/deckcraft -maxdepth 2 -name "*deckcraft*.png" | head -n 1)
+    [ -z "$ICON_PATH" ] && ICON_PATH="/home/user2/deckcraft/.DirIcon"
+    printf "[Desktop Entry]\nType=Application\nName=DeckCraft\nPath=/home/user2/deckcraft\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=%s\nTerminal=false\n" "$ICON_PATH" > /home/user2/Desktop/Deckcraft.desktop
     chmod +x /home/user2/Desktop/Deckcraft.desktop
-    echo "Instal DeckCraft (${VERSION}) sukses di /home/user2/${DIR_NAME}!"
+    echo "Instal DeckCraft sukses!"
 else
     echo "Gagal terhubung ke server DeckCraft atau koneksi internet bermasalah!"
 fi
 '
 read -n 1 -s
+
+
 ;;
 
 16)
 # [Menu: Install Grid Craft]
 proot-distro login ubuntu --user user2 --shared-tmp -- bash -c '
 URL="https://github.com/storytold/gridcraft/releases/download/v0.20.0-nightly.20261214.49207040348.1.g4e8fe95d3d3b/gridcraft-0.20.0-nightly.20261214.49207040348.1.g4e8fe95d3d3b-linux-aarch64.AppImage"
-VERSION=$(echo "$URL" | sed -E "s|.*/download/([^/]+)/.*|\1|")
-DIR_NAME="gridcraft-${VERSION}"
-
-cd
-if [ -d "$DIR_NAME" ]; then
-    echo "GridCraft versi ${VERSION} sudah terinstal di ~/${DIR_NAME}. Aksi dibatalkan!"
-    exit 0
-fi
-
-echo "Mengecek koneksi server GridCraft (${VERSION})..."
+cd && echo "Mengecek koneksi server GridCraft..."
 if wget --spider --quiet "$URL"; then
-    echo "Server aktif. Membersihkan file lama & memulai instalasi ke ~/${DIR_NAME}..."
-    rm -f gridcraft.AppImage && rm -rf gridcraft-* gridcraft squashfs-root
+    echo "Server aktif. Membersihkan file lama & memulai instalasi..."
+    rm -f gridcraft.AppImage && rm -rf gridcraft squashfs-root
     wget -O gridcraft.AppImage "$URL" && chmod +x gridcraft.AppImage
-    ./gridcraft.AppImage --appimage-extract && mv squashfs-root "$DIR_NAME" && rm -f gridcraft.AppImage
-    ICON_PATH=$(find "/home/user2/${DIR_NAME}" -maxdepth 2 -name "*gridcraft*.png" | head -n 1)
-    [ -z "$ICON_PATH" ] && ICON_PATH="/home/user2/${DIR_NAME}/.DirIcon"
-    printf "[Desktop Entry]\nType=Application\nName=GridCraft\nPath=/home/user2/%s\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=%s\nTerminal=false\n" "$DIR_NAME" "$ICON_PATH" > /home/user2/Desktop/Gridcraft.desktop
+    ./gridcraft.AppImage --appimage-extract && mv squashfs-root gridcraft && rm -f gridcraft.AppImage
+    ICON_PATH=$(find /home/user2/gridcraft -maxdepth 2 -name "*gridcraft*.png" | head -n 1)
+    [ -z "$ICON_PATH" ] && ICON_PATH="/home/user2/gridcraft/.DirIcon"
+    printf "[Desktop Entry]\nType=Application\nName=GridCraft\nPath=/home/user2/gridcraft\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=%s\nTerminal=false\n" "$ICON_PATH" > /home/user2/Desktop/Gridcraft.desktop
     chmod +x /home/user2/Desktop/Gridcraft.desktop
-    echo "Instal GridCraft (${VERSION}) sukses di /home/user2/${DIR_NAME}!"
+    echo "Instal GridCraft sukses!"
 else
     echo "Gagal terhubung ke server GridCraft atau koneksi internet bermasalah!"
 fi
 '
 read -n 1 -s
+
 ;;
 
 17)
@@ -306,7 +284,7 @@ if wget --spider --quiet https://dl.dailies.rstudio.com/electron/jammy/arm64/rst
     echo "Server aktif. Membersihkan sisa instalasi lama & memulai instalasi baru..."
     proot-distro login ubuntu --user user2 --shared-tmp -- bash -c 'cd; rm -rf /home/user2/rstudio; echo -e "deb http://ports.ubuntu.com/ubuntu-ports noble main restricted universe multiverse\ndeb http://ports.ubuntu.com/ubuntu-ports noble-updates main restricted universe multiverse\ndeb http://ports.ubuntu.com/ubuntu-ports noble-security main restricted universe multiverse" | sudo tee /etc/apt/sources.list; sudo apt purge rstudio -y; sudo apt update; sudo apt install r-base -y; wget -O rstudio-2023.deb https://dl.dailies.rstudio.com/electron/jammy/arm64/rstudio-2023.03.0-548-arm64.deb; sudo dpkg -i rstudio-2023.deb; sudo apt-get install -f -y; rm -f rstudio-2023.deb; rm -f /home/user2/Desktop/Rstudio2026.desktop; printf "[Desktop Entry]\nType=Application\nName=Rstudio 2023\nExec=/usr/lib/rstudio/rstudio --no-sandbox --disable-setuid-sandbox\nIcon=rstudio\nTerminal=false\n" > /home/user2/Desktop/Rstudio2023.desktop; chmod +x /home/user2/Desktop/Rstudio2023.desktop'
 
-    clear
+    clear 
     echo "Instal RStudio versi 2023 sukses! Silahkan tekan tombol apa saja untuk kembali..."
 else
     echo ""
@@ -456,7 +434,7 @@ am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/
 
 42)
 # [Menu: Aktivkan WebGL Firefox]
-am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/08/install-webgl.html
+am start -a android.intent.action.VIEW -d wps-pclevel.blogspot.com/2025/08/install-webgl.html
 ;;
 
 43)
