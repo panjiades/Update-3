@@ -31,7 +31,7 @@ OPTIONS=(
 "" "=====  BAGIAN INSTALL APP  ====="
 60 "Install Google Antigravity"
 61 "Install Android Studio"
-62 "Install VS Code"
+62 "Install VSCode"
 "" ""
 14 "install WordCraft"
 15 "install GridCraft"
