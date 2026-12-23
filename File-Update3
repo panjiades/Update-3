@@ -40,6 +40,7 @@ OPTIONS=(
 63 "install PhotoCraft"
 64 "install DesignCraft"
 65 "install VectorCraft"
+66 "install LightCraft"
 "" ""
 22 "Install Rstudio 4.3.3 2023 version"
 23 "Install Rstudio 4.3.3 2026 Version"
@@ -487,6 +488,11 @@ wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/d
 65)
 # [Menu: install VectorCraft]
 wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/vectorcraft | bash
+;;
+
+66)
+# [Menu: install LightCraft]
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/lightcraft | bash
 ;;
 
 *)
