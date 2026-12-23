@@ -1,360 +1,96 @@
-#!/usr/bin/env bash
+43)
+# [Menu: Cara Export PDF di WPS]
+am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/05/cara-export-pdf-di-wps.html?m=1
+;;
 
-# INI MENU PILIHAN
-HEIGHT=40
-WIDTH=170
-CHOICE_HEIGHT=7
-TITLE="VERSI TERMUX SUDAH TERUPDATE"
-MENU="Dibawah ini adalah menu setting tambahan untuk termux kamu.
+44)
+# [Menu: Cara setting ke Double Click saat buka file]
+am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2024/11/mengubah-single-click-menjadi-double.html
+;;
 
-Scrool ke bawah memakai tanda panah."
+45)
+# [Menu: Cara keyboard Melayang/Floating/Kecil]
+am start -a android.intent.action.VIEW -d https://youtube.com/shorts/ytnSd2uiRiM?si=Q-ZJIN8poz6lOesM
+;;
 
-# INI MENU AWAL
-OPTIONS=(
-1 "Tiktok Creator"
-2 "Install Custom (Premium)"
-"" ""
-"" "=====  BAGIAN INSTALL ULANG CEPAT  ====="
-3 "Install ulang Linux"
-"" ""
-"" "=====  BAGIAN UPDATE  ====="
-4 "Update Firefox"
-5 "Install/Update Brave Browser"
-6 "Install/Update Google Chrome"
-7 "Update Termux"
-8 "Update Gimp"
-9 "Update Inkscape"
-10 "Update Blender"
-11 "Update Audacity"
-12 "Update Audio"
-"" ""
-"" "=====  BAGIAN INSTALL APP  ====="
-13 "Install ArtCraft Launcher"
-14 "install WordCraft"
-15 "install GridCraft"
-16 "install DeckCraft"
-17 "install PdfCraft"
-"" ""
-22 "Install Rstudio 4.3.3 2023 version"
-23 "Install Rstudio 4.3.3 2026 Version"
-24 "Install Zotero"
-25 "Install Sudo"
-26 "Instal Audacity"
-27 "Install GIMP & Inkscape ( Alternative photoshop & corel )"
-28 "Instal Libre / Editor PDF"
-"" ""
-"" "=====  BAGIAN PERBESAR LAYAR  ====="
-29 "Cara Perbesar tampilan Linux"
-"" ""
-"" "=====  BAGIAN TOUCHSCREEN  ====="
-30 "Mode touch scrool dan zoom dengan 1 jari"
-31 "Cara perbesar mouse atau pointer"
-32 "Setting touchpad tidak presisi naik atas kanan kiri"
-33 "Cara atur sensitivitas mouse external"
-"" ""
-"" "=====  BAGIAN PENGETIKAN WPS  ====="
-34 "Solusi Ketikan WPS berantakan saat pindah PC"
-35 "Cara tampilkan garis tepi Word WPS"
-36 "Cara save file WPS ke tablet"
-37 "Cara Buka Dokumen & Cara insert Gambar ke WPS"
-38 "Cara Auto Kapital saat mengetik di WPS"
-39 "Fix Keyboard tidak mau mengetik & Capital manual"
-40 "Jika Bagian bawah kanan WPS ketutup"
-41 "Cara ketik Font arab"
-42 "Cara install/tambah font"
-43 "Cara Export PDF di WPS"
-"" ""
-"" "=====  BAGIAN TOMBOL dan CLICK  ====="
-44 "Cara setting ke Double Click saat buka file"
-45 "Cara keyboard Melayang/Floating/Kecil"
-46 "Ubah fungsi Tombol volume & swipe keyboard"
-"" ""
-"" "=====  BAGIAN LAINYA  ====="
-47 "Aktivkan WebGL Firefox"
-48 "Cara otomatis firefox download file masuk internal"
-49 "Cara ganti walpaper"
-50 "Perbaiki jam linux"
-51 "Cara kembalikan Panel bawah yang hilang"
-52 "PhpMyAdmin No Privileges to Create Database"
-53 "Install XRDB Not Cenected"
-)
+46)
+# [Menu: Ubah fungsi Tombol volume & swipe keyboard]
+am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/05/ubah-tombol-volume-keyboard-swipe.html?m=1
+;;
 
-CHOICE=$(dialog --clear \
-                --backtitle "$BACKTITLE" \
-                --title "$TITLE" \
-                --menu "$MENU" \
-                $HEIGHT $WIDTH$CHOICE_HEIGHT \
-                "${OPTIONS[@]}" \
-                2>&1 >/dev/tty)
+47)
+# [Menu: Aktivkan WebGL Firefox]
+am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/08/install-webgl.html
+;;
 
-clear
-case "$CHOICE" in
+48)
+# [Menu: Cara otomatis firefox download file masuk internal]
+am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/08/cara-downloadan-firefox-otomatis-masuk.html?m=1
+;;
 
-"")
+49)
+# [Menu: Cara ganti walpaper]
+am start -a android.intent.action.VIEW -d https://www.youtube.com/watch?v=V6UmleoH-rU
+;;
+
+50)
+# [Menu: Perbaiki jam linux]
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/Waktu2 | bash
+;;
+
+51)
+# [Menu: Cara kembalikan Panel bawah yang hilang]
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/BackupPanel | bash
+;;
+
+52)
+# [Menu: PhpMyAdmin No Privileges to Create Database]
+am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/05/solusi-no-privilege-to-create-database.html?m=1
+;;
+
+53)
+# [Menu: Install XRDB Not Cenected]
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/Xrdb | bash
+;;
+
+# ==============================================================================
+# CADANGAN: Pilihan di bawah ini ada di case lama namun belum dipasang di OPTIONS
+# ==============================================================================
+
+54)
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateFixWAweb2 | bash
+;;
+
+55)
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateWPS365-2 | bash
+;;
+
+56)
+file="/data/data/com.termux/files/usr/var/lib/proot-distro/installed-rootfs/ubuntu/etc/chromium.d/README"
+if [ -f "$file" ]; then
+  wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/DarkChrome1 | bash
+else
+  echo " "
+  echo -e "Gagal : Install Chromium dulu, atau order Paket 2 yang ada Chromiumnya"
+  echo " "
+fi
+;;
+
+57)
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateCode2 | bash
+;;
+
+58)
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/Notify2 | bash
+;;
+
+59)
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/PintasanWA | bash
+am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/06/sukses-memasang-pintasan-folder-whatsapp.html?m=1
+;;
+
+*)
 exit 0
 ;;
 
-1)
-# [Menu: Tiktok Creator]
-am start -a android.intent.action.VIEW -d https://tiktok.com/@rekberinnet
-;;
-
-2)
-# [Menu: Install Custom (Premium)]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateCustom | bash
-;;
-
-3)
-pkill -9 -f proot-distro 2>/dev/null
-pkill -9 -f startxfce4 2>/dev/null
-
-# 2. Matikan server pendukung, X11, dan PulseAudio
-pkill -9 -f termux.x11 2>/dev/null
-pkill -9 -f virgl_test_server_android 2>/dev/null
-pkill -9 -f pulseaudio 2>/dev/null
-
-# 3. Hapus sisa file socket agar bersih saat startup berikutnya
-rm -f "$PREFIX/tmp/pulse-socket"
-pkill -f com.termux.x11
-proot-distro remove ubuntu
-mkdir -pv "$HOME/storage/shared/Linux Download Files"
-mkdir -pv "$HOME/storage/shared/WPS Backup"
-mkdir -pv /data/data/com.termux/files/usr/var/lib/proot-distro/installed-rootfs
-chmod 777 -R /data/data/com.termux/files/usr/var/lib/proot-distro/installed-rootfs
-cd "$HOME/storage/shared/download" || exit 1
-ls
-cp files.tar /data/data/com.termux
-cd /data/data/com.termux || exit 1
-tar xvf files.tar
-rm files.tar
-echo "Sukses"
-cd
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/main/Sudo | bash; read -n 1 -s; pkill -9 com.termux
-;;
-
-4)
-# [Menu: Update Firefox]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateFirefox2 | bash
-;;
-
-5)
-# [Menu: Update Brave Browser]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateBrave2 | bash
-;;
-
-6)
-# [Menu: Update Chromium v140]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateChromium2 | bash
-;;
-
-7)
-# [Menu: Update Termux]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateTermux | bash
-;;
-
-8)
-# [Menu: Update Gimp]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateGimp2 | bash
-;;
-
-9)
-# [Menu: Update Inkscape]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateInkscape2 | bash
-;;
-
-10)
-# [Menu: Update Blender]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateBlender2 | bash
-;;
-
-11)
-# [Menu: Update Audacity]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/UpdateAudacity2 | bash
-;;
-
-12)
-# [Menu: Update Audio]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/pulseaudio | bash
-;;
-
-13)
-# [Menu: Install ArtCraft Launcher]
-URL="https://github.com/storytold/craft-launcher/releases/download/v0.3.2/artcraft-launcher-0.3.2-linux-aarch64.deb"
-VERSION=$(echo "$URL" | sed -E "s|.*/download/v?([^/]+)/.*|\1|")
-SHORT_VER="v${VERSION}"
-
-proot-distro login ubuntu --user user2 --shared-tmp -- bash -c "
-INSTALLED_VER=\$(dpkg-query -W -f='\${Version}' artcraft-launcher 2>/dev/null)
-if [ \"\$INSTALLED_VER\" = \"${VERSION}\" ]; then
-    echo \"ArtCraft Launcher versi ${VERSION} sudah terinstal. Aksi dibatalkan!\"
-    exit 0
-fi
-
-echo \"Mengecek koneksi server ArtCraft Launcher (${VERSION})...\"
-if wget --spider --quiet \"${URL}\"; then
-    echo \"Server aktif. Memulai instalasi...\"
-    cd && rm -f artcraft-launcher.deb && sudo apt update && wget -O artcraft-launcher.deb \"${URL}\" && sudo dpkg -i artcraft-launcher.deb ; sudo apt-get install -f -y && rm -f artcraft-launcher.deb && printf \"[Desktop Entry]\nType=Application\nName=ArtCraft Desktop ${SHORT_VER}\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl artcraft-launcher --no-sandbox\nIcon=artcraft-launcher\nTerminal=false\n\" > /home/user2/Desktop/ArtCraft.desktop && chmod +x /home/user2/Desktop/ArtCraft.desktop
-    clear
-    echo \"Instal ArtCraft Launcher (${VERSION}) sukses! Silahkan tekan tombol apa saja untuk kembali...\"
-else
-    clear
-    printf \"\033[1;31m========================================================\n GAGAL TERHUBUNG KE SERVER ARTCRAFT LAUNCHER!\n Silahkan beritahu Admin melalui WhatsApp: 085865480245\n========================================================\033[0m\n\"
-    echo \"Tekan tombol apa saja untuk kembali ke menu...\"
-fi
-"
-read -n 1 -s
-;;
-
-14)
-# [Menu: install WordCraft]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/wordcraft | bash
-;;
-
-15)
-# [Menu: install GridCraft]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/gridcraft | bash
-;;
-
-16)
-# [Menu: install DeckCraft]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/deckcraft | bash
-;;
-
-17)
-# [Menu: install PdfCraft]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/pdfcraft | bash
-;;
-
-22)
-# [Menu: Install Rstudio versi 4.3.3 2023 version]
-echo "Mengecek koneksi server RStudio 2023..."
-if wget --spider --quiet https://dl.dailies.rstudio.com/electron/jammy/arm64/rstudio-2023.03.0-548-arm64.deb; then
-    echo "Server aktif. Membersihkan sisa instalasi lama & memulai instalasi baru..."
-    proot-distro login ubuntu --user user2 --shared-tmp -- bash -c 'cd; rm -rf /home/user2/rstudio; echo -e "deb http://ports.ubuntu.com/ubuntu-ports noble main restricted universe multiverse\ndeb http://ports.ubuntu.com/ubuntu-ports noble-updates main restricted universe multiverse\ndeb http://ports.ubuntu.com/ubuntu-ports noble-security main restricted universe multiverse" | sudo tee /etc/apt/sources.list; sudo apt purge rstudio -y; sudo apt update; sudo apt install r-base -y; wget -O rstudio-2023.deb https://dl.dailies.rstudio.com/electron/jammy/arm64/rstudio-2023.03.0-548-arm64.deb; sudo dpkg -i rstudio-2023.deb; sudo apt-get install -f -y; rm -f rstudio-2023.deb; rm -f /home/user2/Desktop/Rstudio2026.desktop; printf "[Desktop Entry]\nType=Application\nName=Rstudio 2023\nExec=/usr/lib/rstudio/rstudio --no-sandbox --disable-setuid-sandbox\nIcon=rstudio\nTerminal=false\n" > /home/user2/Desktop/Rstudio2023.desktop; chmod +x /home/user2/Desktop/Rstudio2023.desktop'
-
-    clear 
-    echo "Instal RStudio versi 2023 sukses! Silahkan tekan tombol apa saja untuk kembali..."
-else
-    echo ""
-    echo "========================================================"
-    echo " GAGAL TERHUBUNG KE SERVER RSTUDIO 2023!"
-    echo " Silahkan beritahu Admin melalui WhatsApp: 085865480245"
-    echo "========================================================"
-    echo "Tekan tombol apa saja untuk kembali ke menu..."
-fi
-read -n 1 -s
-;;
-
-23)
-# [Menu: Install Rstudio 4.3.3 2026 Version]
-echo "Mengecek koneksi server RStudio 2026..."
-if wget --spider --quiet https://dl.dailies.rstudio.com/electron/jammy/arm64/rstudio-2026.11.0-daily-40-arm64-debian.tar.gz; then
-    echo "Server aktif. Membersihkan sisa instalasi lama & memulai instalasi baru..."
-    proot-distro login ubuntu --user user2 --shared-tmp -- bash -c 'cd; sudo apt purge rstudio -y; rm -rf /home/user2/rstudio; echo -e "deb http://ports.ubuntu.com/ubuntu-ports noble main restricted universe multiverse\ndeb http://ports.ubuntu.com/ubuntu-ports noble-updates main restricted universe multiverse\ndeb http://ports.ubuntu.com/ubuntu-ports noble-security main restricted universe multiverse" | sudo tee /etc/apt/sources.list; sudo apt update; sudo apt install r-base -y; wget -O rstudio-2026.tar.gz https://dl.dailies.rstudio.com/electron/jammy/arm64/rstudio-2026.11.0-daily-40-arm64-debian.tar.gz; mkdir -p /home/user2/rstudio; tar -xzf rstudio-2026.tar.gz -C /home/user2/rstudio --strip-components=1; rm -f rstudio-2026.tar.gz; chmod +x /home/user2/rstudio/rstudio; rm -f /home/user2/Desktop/Rstudio2023.desktop; printf "[Desktop Entry]\nType=Application\nName=Rstudio 2026\nPath=/home/user2/rstudio\nExec=/home/user2/rstudio/rstudio --no-sandbox --disable-setuid-sandbox\nIcon=/home/user2/rstudio/resources/app/rstudio.png\nTerminal=false\n" > /home/user2/Desktop/Rstudio2026.desktop; chmod +x /home/user2/Desktop/Rstudio2026.desktop'
-
-    clear
-    echo "Instal RStudio versi 2026 sukses! Silahkan tekan tombol apa saja untuk kembali..."
-else
-    echo ""
-    echo "========================================================"
-    echo " GAGAL TERHUBUNG KE SERVER RSTUDIO 2026!"
-    echo " Silahkan beritahu Admin melalui WhatsApp: 085865480245"
-    echo "========================================================"
-    echo "Tekan tombol apa saja untuk kembali ke menu..."
-fi
-read -n 1 -s
-;;
-
-24)
-# [Menu: Install Zotero x Libre Office]
-wget -O - https://raw.githubusercontent.com/panjiades/Zotero/refs/heads/main/install | bash
-;;
-
-25)
-# [Menu: Install Sudo]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/Sudo | bash
-;;
-
-26)
-# [Menu: Instal Audacity]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/Audacity2 | bash
-;;
-
-27)
-# [Menu: Install GIMP & Inkscape ( Alternative photoshop & corel )]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/Gimpscape2 | bash
-;;
-
-28)
-# [Menu: Instal Libre / Editor PDF]
-wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/Libre2 | bash
-;;
-
-29)
-# [Menu: Cara Perbesar tampilan Linux]
-am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/01/cara-memperbesar-tampilan-jika-terlalu.html
-;;
-
-30)
-# [Menu: Mode touch scrool dan zoom dengan 1 jari]
-am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/02/mengubah-metode-scrool.html?m=1
-;;
-
-31)
-# [Menu: Cara perbesar mouse atau pointer]
-am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/11/cara-perbesar-cursor.html?m=1
-;;
-
-32)
-# [Menu: Setting touchpad tidak presisi naik atas kanan kiri]
-am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2024/11/mengatasi-touchpad-keyboard-tidak.html
-;;
-
-33)
-# [Menu: Cara atur sensitivitas mouse external]
-am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2024/11/setting-touchpadmouse-terlalu-pelan.html
-;;
-
-34)
-# [Menu: Solusi Ketikan WPS berantakan saat pindah PC]
-am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/11/agar-dokumen-dari-wps-ke-microsoft-word.html?m=1
-;;
-
-35)
-# [Menu: Cara tampilkan garis tepi Word WPS]
-am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/07/cara-aktivkan-garis-terpi-margin-di-wps.html?m=1
-;;
-
-36)
-# [Menu: Cara save file WPS ke tablet]
-am start -a android.intent.action.VIEW -d https://vt.tiktok.com/ZSMnPbdsk/
-;;
-
-37)
-# [Menu: Cara Buka Dokumen & Cara insert Gambar ke WPS]
-am start -a android.intent.action.VIEW -d https://vt.tiktok.com/ZSMn5TrCQ/
-;;
-
-38)
-# [Menu: Cara Auto Kapital saat mengetik di WPS]
-am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/04/automatic-uppercase-awal-paragraf_30.html?m=1
-;;
-
-39)
-# [Menu: Fix Keyboard tidak mau mengetik & Capital manual]
-am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2024/11/cara-mengatasi-keyboard-hapus.html?m=1
-;;
-
-40)
-# [Menu: Jika Bagian bawah kanan WPS ketutup]
-am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/07/mengatasi-bar-bawah-wps-ketutup.html?m=1
-;;
-
-41)
-# [Menu: Cara ketik Font arab]
-am start -a android.intent.action.VIEW -d https://vt.tiktok.com/ZSfK9ksxM/
-;;
-
-42)
-# [Menu: Cara install/tambah font]
-am start -a android.intent.action.VIEW -d https://wps-pclevel.blogspot.com/2025/05/cara-download-font.html?m=1
+esac
