@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+
+proot-distro login ubuntu --user user2 --shared-tmp -- bash -c '
+echo "Mempersiapkan repositori Microsoft untuk VS Code..."
+echo "code code/add-microsoft-repo boolean true" | sudo debconf-set-selections
+
+sudo apt update
+sudo apt install -y wget gpg
+
+wget -qO- https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor --yes -o /usr/share/keyrings/microsoft.gpg
+
+sudo tee /etc/apt/sources.list.d/vscode.sources > /dev/null <<EOF
+Types: deb
+URIs: https://packages.microsoft.com/repos/code
+Suites: stable
+Components: main
+Architectures: amd64,arm64
+Signed-By: /usr/share/keyrings/microsoft.gpg
+EOF
+
+echo "Menginstal Visual Studio Code..."
+if sudo apt update && sudo apt install -y code; then
+    mkdir -p /home/user2/Desktop
+    cat <<EOF > /home/user2/Desktop/VSCode.desktop
+[Desktop Entry]
+Type=Application
+Name=Visual Studio Code
+Comment=Code Editing. Redefined.
+Exec=/usr/bin/code --no-sandbox %F
+Icon=vscode
+Terminal=false
+Categories=Development;IDE;
+StartupNotify=true
+EOF
+    chmod +x /home/user2/Desktop/VSCode.desktop
+
+    echo ""
+    echo "Instal Visual Studio Code sukses & shortcut Desktop berhasil dibuat!"
+    echo "Tekan tombol apa saja untuk membuka Termux:X11..."
+else
+    clear
+    printf "\033[1;31m========================================================\n GAGAL MENGINSTAL VISUAL STUDIO CODE!\n Silahkan periksa koneksi internet atau hubungi Admin.\n========================================================\033[0m\n"
+    echo "Tekan tombol apa saja untuk membuka Termux:X11..."
+fi
+'
+read -n 1 -s
+am start --user 0 -n com.termux.x11/com.termux.x11.MainActivity >/dev/null 2>&1
