@@ -51,7 +51,7 @@ if wget --spider --quiet "$URL"; then
     ICON_PATH=$(find "/home/user2/${DIR_NAME}" -maxdepth 2 -name "*photocraft*.png" | head -n 1)
     [ -z "$ICON_PATH" ] && ICON_PATH="/home/user2/${DIR_NAME}/.DirIcon"
     mkdir -p /home/user2/Desktop
-    printf "[Desktop Entry]\nType=Application\nName=PhotoCraft %s\nPath=/home/user2/%s\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=%s\nTerminal=false\n" "$SHORT_VER" "$DIR_NAME" "$ICON_PATH" > /home/user2/Desktop/Photocraft.desktop
+    printf "[Desktop Entry]\nType=Application\nName=PhotoCraft %s\nPath=/home/user2/%s\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun\nIcon=%s\nTerminal=false\n" "$SHORT_VER" "$DIR_NAME" "$ICON_PATH" > /home/user2/Desktop/Photocraft.desktop
     chmod +x /home/user2/Desktop/Photocraft.desktop
     echo ""
     printf "\033[1;32m========================================================\n Install sukses\n========================================================\033[0m\n"
@@ -91,7 +91,7 @@ if wget --spider --quiet "$URL"; then
     ICON_PATH=$(find "/home/user2/${DIR_NAME}" -maxdepth 2 -name "*photocraft*.png" | head -n 1)
     [ -z "$ICON_PATH" ] && ICON_PATH="/home/user2/${DIR_NAME}/.DirIcon"
     mkdir -p /home/user2/Desktop
-    printf "[Desktop Entry]\nType=Application\nName=PhotoCraft %s\nPath=/home/user2/%s\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=%s\nTerminal=false\n" "$SHORT_VER" "$DIR_NAME" "$ICON_PATH" > /home/user2/Desktop/Photocraft.desktop
+    printf "[Desktop Entry]\nType=Application\nName=PhotoCraft %s\nPath=/home/user2/%s\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun\nIcon=%s\nTerminal=false\n" "$SHORT_VER" "$DIR_NAME" "$ICON_PATH" > /home/user2/Desktop/Photocraft.desktop
     chmod +x /home/user2/Desktop/Photocraft.desktop
     echo ""
     printf "\033[1;32m========================================================\n Install sukses\n========================================================\033[0m\n"
@@ -126,7 +126,7 @@ if wget --spider --quiet \"${URL}\"; then
     cd && rm -f photocraft.deb
     wget -O photocraft.deb \"${URL}\" && sudo dpkg -i photocraft.deb ; sudo apt-get install -f -y && rm -f photocraft.deb
     mkdir -p /home/user2/Desktop
-    printf \"[Desktop Entry]\nType=Application\nName=PhotoCraft ${SHORT_VER} (Ringan)\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl photocraft --no-sandbox\nIcon=photocraft\nTerminal=false\n\" > /home/user2/Desktop/Photocraft.desktop
+    printf \"[Desktop Entry]\nType=Application\nName=PhotoCraft ${SHORT_VER} (Ringan)\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl photocraft\nIcon=photocraft\nTerminal=false\n\" > /home/user2/Desktop/Photocraft.desktop
     chmod +x /home/user2/Desktop/Photocraft.desktop
     echo \"\"
     printf \"\033[1;32m========================================================\n Install sukses\n========================================================\033[0m\n\"
