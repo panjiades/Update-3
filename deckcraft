@@ -7,8 +7,8 @@ TITLE="INSTALL DECKCRAFT"
 MENU="Pilih versi DeckCraft yang ingin diinstal:"
 
 OPTIONS=(
-1 "DeckCraft v0.20 nightly"
-2 "DeckCraft v0.20 (Stabil)"
+1 "DeckCraft v0.20.0 (Terbaru)"
+2 "DeckCraft v0.19.1 (Stabil)"
 3 "DeckCraft v0.5.0 (Sangat ringan)"
 "" ""
 0 "Kembali / Keluar"
@@ -28,44 +28,7 @@ exit 0
 ;;
 
 1)
-# [DeckCraft v0.20 nightly]
-proot-distro login ubuntu --user user2 --shared-tmp -- bash -c '
-URL="https://github.com/storytold/deckcraft/releases/download/v0.20.0-nightly.20261216.49689137116.1.g9e31bf18f971/deckcraft-0.20.0-nightly.20261216.49689137116.1.g9e31bf18f971-linux-aarch64.AppImage"
-VERSION=$(echo "$URL" | sed -E "s|.*/download/([^/]+)/.*|\1|")
-SHORT_VER=$(echo "$VERSION" | sed -E "s|^(v?[0-9]+\.[0-9]+\.[0-9]+).*|\1|")
-[ -z "$SHORT_VER" ] && SHORT_VER="$VERSION"
-DIR_NAME="deckcraft-${VERSION}"
-
-cd
-if [ -d "$DIR_NAME" ]; then
-    echo "DeckCraft versi ${VERSION} sudah terinstal di ~/${DIR_NAME}. Aksi dibatalkan!"
-    exit 0
-fi
-
-echo "Mengecek koneksi server DeckCraft (${VERSION})..."
-if wget --spider --quiet "$URL"; then
-    echo "Server aktif. Membersihkan file lama & memulai instalasi ke ~/${DIR_NAME}..."
-    rm -f deckcraft.AppImage && rm -rf deckcraft-* deckcraft squashfs-root
-    wget -O deckcraft.AppImage "$URL" && chmod +x deckcraft.AppImage
-    ./deckcraft.AppImage --appimage-extract && mv squashfs-root "$DIR_NAME" && rm -f deckcraft.AppImage
-    ICON_PATH=$(find "/home/user2/${DIR_NAME}" -maxdepth 2 -name "*deckcraft*.png" | head -n 1)
-    [ -z "$ICON_PATH" ] && ICON_PATH="/home/user2/${DIR_NAME}/.DirIcon"
-    printf "[Desktop Entry]\nType=Application\nName=DeckCraft %s\nPath=/home/user2/%s\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=%s\nTerminal=false\n" "$SHORT_VER" "$DIR_NAME" "$ICON_PATH" > /home/user2/Desktop/Deckcraft.desktop
-    chmod +x /home/user2/Desktop/Deckcraft.desktop
-    echo "Instal DeckCraft (${VERSION}) sukses di /home/user2/${DIR_NAME}!"
-    echo "Tekan tombol apa saja untuk membuka Termux:X11..."
-else
-    clear
-    printf "\033[1;31mGagal terhubung ke server DeckCraft atau koneksi internet bermasalah!\033[0m\n"
-    echo "Tekan tombol apa saja untuk kembali..."
-fi
-'
-read -n 1 -s
-am start --user 0 -n com.termux.x11/com.termux.x11.MainActivity >/dev/null 2>&1
-;;
-
-2)
-# [DeckCraft v0.20 (Stabil)]
+# [DeckCraft v0.20.0 (Terbaru)]
 proot-distro login ubuntu --user user2 --shared-tmp -- bash -c '
 URL="https://github.com/storytold/deckcraft/releases/download/v0.20.0/deckcraft-0.20.0-linux-aarch64.AppImage"
 VERSION=$(echo "$URL" | sed -E "s|.*/download/([^/]+)/.*|\1|")
@@ -87,14 +50,57 @@ if wget --spider --quiet "$URL"; then
     ./deckcraft.AppImage --appimage-extract && mv squashfs-root "$DIR_NAME" && rm -f deckcraft.AppImage
     ICON_PATH=$(find "/home/user2/${DIR_NAME}" -maxdepth 2 -name "*deckcraft*.png" | head -n 1)
     [ -z "$ICON_PATH" ] && ICON_PATH="/home/user2/${DIR_NAME}/.DirIcon"
+    mkdir -p /home/user2/Desktop
     printf "[Desktop Entry]\nType=Application\nName=DeckCraft %s\nPath=/home/user2/%s\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=%s\nTerminal=false\n" "$SHORT_VER" "$DIR_NAME" "$ICON_PATH" > /home/user2/Desktop/Deckcraft.desktop
     chmod +x /home/user2/Desktop/Deckcraft.desktop
-    echo "Instal DeckCraft (${VERSION}) sukses di /home/user2/${DIR_NAME}!"
+    echo ""
+    printf "\033[1;32m========================================================\n Install sukses\n========================================================\033[0m\n"
+    echo "Lokasi: /home/user2/${DIR_NAME}"
     echo "Tekan tombol apa saja untuk membuka Termux:X11..."
 else
     clear
     printf "\033[1;31mGagal terhubung ke server DeckCraft atau koneksi internet bermasalah!\033[0m\n"
-    echo "Tekan tombol apa saja untuk kembali..."
+    echo "Tekan tombol apa saja untuk membuka Termux:X11..."
+fi
+'
+read -n 1 -s
+am start --user 0 -n com.termux.x11/com.termux.x11.MainActivity >/dev/null 2>&1
+;;
+
+2)
+# [DeckCraft v0.19.1 (Stabil)]
+proot-distro login ubuntu --user user2 --shared-tmp -- bash -c '
+URL="https://github.com/storytold/deckcraft/releases/download/v0.19.1/deckcraft-0.19.1-linux-aarch64.AppImage"
+VERSION=$(echo "$URL" | sed -E "s|.*/download/([^/]+)/.*|\1|")
+SHORT_VER=$(echo "$VERSION" | sed -E "s|^(v?[0-9]+\.[0-9]+\.[0-9]+).*|\1|")
+[ -z "$SHORT_VER" ] && SHORT_VER="$VERSION"
+DIR_NAME="deckcraft-${VERSION}"
+
+cd
+if [ -d "$DIR_NAME" ]; then
+    echo "DeckCraft versi ${VERSION} sudah terinstal di ~/${DIR_NAME}. Aksi dibatalkan!"
+    exit 0
+fi
+
+echo "Mengecek koneksi server DeckCraft (${VERSION})..."
+if wget --spider --quiet "$URL"; then
+    echo "Server aktif. Membersihkan file lama & memulai instalasi ke ~/${DIR_NAME}..."
+    rm -f deckcraft.AppImage && rm -rf deckcraft-* deckcraft squashfs-root
+    wget -O deckcraft.AppImage "$URL" && chmod +x deckcraft.AppImage
+    ./deckcraft.AppImage --appimage-extract && mv squashfs-root "$DIR_NAME" && rm -f deckcraft.AppImage
+    ICON_PATH=$(find "/home/user2/${DIR_NAME}" -maxdepth 2 -name "*deckcraft*.png" | head -n 1)
+    [ -z "$ICON_PATH" ] && ICON_PATH="/home/user2/${DIR_NAME}/.DirIcon"
+    mkdir -p /home/user2/Desktop
+    printf "[Desktop Entry]\nType=Application\nName=DeckCraft %s\nPath=/home/user2/%s\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=%s\nTerminal=false\n" "$SHORT_VER" "$DIR_NAME" "$ICON_PATH" > /home/user2/Desktop/Deckcraft.desktop
+    chmod +x /home/user2/Desktop/Deckcraft.desktop
+    echo ""
+    printf "\033[1;32m========================================================\n Install sukses\n========================================================\033[0m\n"
+    echo "Lokasi: /home/user2/${DIR_NAME}"
+    echo "Tekan tombol apa saja untuk membuka Termux:X11..."
+else
+    clear
+    printf "\033[1;31mGagal terhubung ke server DeckCraft atau koneksi internet bermasalah!\033[0m\n"
+    echo "Tekan tombol apa saja untuk membuka Termux:X11..."
 fi
 '
 read -n 1 -s
@@ -124,14 +130,17 @@ if wget --spider --quiet "$URL"; then
     ./deckcraft.AppImage --appimage-extract && mv squashfs-root "$DIR_NAME" && rm -f deckcraft.AppImage
     ICON_PATH=$(find "/home/user2/${DIR_NAME}" -maxdepth 2 -name "*deckcraft*.png" | head -n 1)
     [ -z "$ICON_PATH" ] && ICON_PATH="/home/user2/${DIR_NAME}/.DirIcon"
+    mkdir -p /home/user2/Desktop
     printf "[Desktop Entry]\nType=Application\nName=DeckCraft %s (Ringan)\nPath=/home/user2/%s\nExec=env XDG_RUNTIME_DIR=/tmp LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WGPU_BACKEND=gl ./AppRun --no-sandbox\nIcon=%s\nTerminal=false\n" "$SHORT_VER" "$DIR_NAME" "$ICON_PATH" > /home/user2/Desktop/Deckcraft.desktop
     chmod +x /home/user2/Desktop/Deckcraft.desktop
-    echo "Instal DeckCraft (${VERSION}) sukses di /home/user2/${DIR_NAME}!"
+    echo ""
+    printf "\033[1;32m========================================================\n Install sukses\n========================================================\033[0m\n"
+    echo "Lokasi: /home/user2/${DIR_NAME}"
     echo "Tekan tombol apa saja untuk membuka Termux:X11..."
 else
     clear
     printf "\033[1;31mGagal terhubung ke server DeckCraft atau koneksi internet bermasalah!\033[0m\n"
-    echo "Tekan tombol apa saja untuk kembali..."
+    echo "Tekan tombol apa saja untuk membuka Termux:X11..."
 fi
 '
 read -n 1 -s
