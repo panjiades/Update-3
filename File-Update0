@@ -56,8 +56,8 @@ while true; do
     # Cek apakah semua file sudah ada. Jika iya, hentikan looping dan lanjut ke bawah.
     if [ ${#MENU_ITEMS[@]} -eq 0 ]; then
         clear
-        echo -e "\e[32mSemua sudah update ✅\e[0m"
-        sleep 3
+     #   echo -e "\e[32mSemua sudah update ✅\e[0m"
+
         break
     fi
 
