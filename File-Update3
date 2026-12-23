@@ -37,6 +37,7 @@ OPTIONS=(
 15 "install GridCraft"
 16 "install DeckCraft"
 17 "install PdfCraft"
+63 "install PhotoCraft"
 "" ""
 22 "Install Rstudio 4.3.3 2023 version"
 23 "Install Rstudio 4.3.3 2026 Version"
@@ -468,6 +469,11 @@ wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/a
 62)
 # [Menu: Install VS Code]
 wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/vscode | bash
+;;
+
+63)
+# [Menu: install PhotoCraft]
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/photocraft | bash
 ;;
 
 *)
