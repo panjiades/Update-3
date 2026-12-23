@@ -31,7 +31,8 @@ OPTIONS=(
 "" "=====  BAGIAN INSTALL APP  ====="
 60 "Install Google Antigravity"
 61 "Install Android Studio"
-13 "Install ArtCraft Launcher"
+62 "Install VS Code"
+"" ""
 14 "install WordCraft"
 15 "install GridCraft"
 16 "install DeckCraft"
@@ -462,6 +463,11 @@ wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/a
 61)
 # [Menu: Install Android Studio]
 wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/android-studio | bash
+;;
+
+62)
+# [Menu: Install VS Code]
+wget -O - https://raw.githubusercontent.com/panjiades/Update-3/refs/heads/main/vscode | bash
 ;;
 
 *)
