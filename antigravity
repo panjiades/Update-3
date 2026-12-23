@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+
+proot-distro login ubuntu --user user2 --shared-tmp -- bash -c '
+URL="https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/2.10.0-5643617398816768/linux-arm/Antigravity%20IDE.tar.gz"
+TARGET_DIR="/home/user2/Desktop/Antigravity IDE"
+ARCHIVE="/home/user2/antigravity.tar.gz"
+
+echo "Mengecek koneksi server Google Antigravity..."
+if wget --spider --quiet "$URL"; then
+    echo "Server aktif. Memulai unduhan & instalasi..."
+    mkdir -p /home/user2/Desktop
+    rm -f "$ARCHIVE"
+    rm -rf "$TARGET_DIR"
+
+    wget -O "$ARCHIVE" "$URL"
+    mkdir -p "$TARGET_DIR"
+    tar -xzf "$ARCHIVE" -C "$TARGET_DIR" --strip-components=1
+    rm -f "$ARCHIVE"
+
+    chmod +x "$TARGET_DIR/antigravity-ide" 2>/dev/null || true
+
+    printf "[Desktop Entry]\nType=Application\nName=Google Antigravity\nPath=/home/user2/Desktop/Antigravity IDE\nExec=\"/home/user2/Desktop/Antigravity IDE/antigravity-ide\" --no-sandbox\nIcon=antigravity-app\nTerminal=false\nCategories=Development;IDE;\n" > /home/user2/Desktop/Antigravity.desktop
+    chmod +x /home/user2/Desktop/Antigravity.desktop
+
+    clear
+    echo "Instal Google Antigravity sukses!"
+    echo "Lokasi: $TARGET_DIR"
+    echo "Tekan tombol apa saja untuk membuka Termux:X11..."
+else
+    clear
+    printf "\033[1;31m========================================================\n GAGAL TERHUBUNG KE SERVER GOOGLE ANTIGRAVITY!\n Silahkan beritahu Admin melalui WhatsApp: 085865480245\n========================================================\033[0m\n"
+    echo "Tekan tombol apa saja untuk membuka Termux:X11..."
+fi
+'
+read -n 1 -s
+am start --user 0 -n com.termux.x11/com.termux.x11.MainActivity >/dev/null 2>&1
