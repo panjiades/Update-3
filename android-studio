@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+
+proot-distro login ubuntu --user user2 --shared-tmp -- bash -c '
+REPO_URL="https://github.com/DesktopECHO/android-studio-aarch64-install.git"
+REPO_DIR="/home/user2/android-studio-aarch64-install"
+
+cd /home/user2 || exit 1
+
+if ! command -v git >/dev/null 2>&1; then
+    echo "Git belum terinstal. Menginstal git terlebih dahulu..."
+    sudo apt update && sudo apt install -y git
+fi
+
+echo "Mengunduh installer Android Studio (ARM64)..."
+rm -rf "$REPO_DIR"
+if git clone "$REPO_URL" "$REPO_DIR"; then
+    cd "$REPO_DIR" || exit 1
+    chmod +x ./android-studio-aarch64-install.sh
+    echo "Menjalankan android-studio-aarch64-install.sh..."
+    ./android-studio-aarch64-install.sh
+
+    mkdir -p /home/user2/Desktop
+    cat <<EOF > /home/user2/Desktop/AndroidStudio.desktop
+[Desktop Entry]
+Type=Application
+Name=Android Studio
+Exec=/home/user2/.local/share/android-studio/bin/studio
+Icon=/home/user2/.local/share/android-studio/bin/studio.png
+Terminal=false
+Categories=Development;IDE;
+StartupNotify=true
+EOF
+    chmod +x /home/user2/Desktop/AndroidStudio.desktop
+
+    echo ""
+    echo "Proses selesai & shortcut Desktop berhasil dibuat!"
+    echo "Tekan tombol apa saja untuk membuka Termux:X11..."
+else
+    clear
+    printf "\033[1;31m========================================================\n GAGAL MENGUNDUH REPO ANDROID STUDIO!\n Silahkan periksa koneksi internet atau hubungi Admin.\n========================================================\033[0m\n"
+    echo "Tekan tombol apa saja untuk membuka Termux:X11..."
+fi
+'
+read -n 1 -s
+am start --user 0 -n com.termux.x11/com.termux.x11.MainActivity >/dev/null 2>&1
